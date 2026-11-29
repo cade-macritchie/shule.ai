@@ -114,3 +114,10 @@ table.t { width: 100%; border-collapse: collapse; font-size: 14px; } table.t td,
   .da-draw { stroke-dashoffset: 0; } .da-lens { transform: translate(30px, 48px); }
   .da-before { animation: none; opacity: 0; } .da-after { animation: none; opacity: 1; } .da-progress { transform: scaleX(.6); }
 }
+
+/* demos */
+@media (max-width: 900px) {
+  .wiki, .video-demo { grid-template-columns: 1fr !important; }
+  .wiki aside { border-right: 0 !important; border-bottom: 1px solid var(--line); }
+}
+@media (max-width: 760px) { .after-steps { grid-template-columns: 1fr !important; } }

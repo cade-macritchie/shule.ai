@@ -1,7 +1,9 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { Accent, BRAND, Logo, VERSE } from "@/components/brand";
 import { CONSTRAINTS } from "@/lib/constraints";
+import { ABOUT_PATH, AGENTS } from "@/lib/agents";
+import { LeilaChat } from "@/components/LeilaChat";
 
 /** Site map: shule (company) → services. Constraint Diagnosis is the first service. */
 export const SERVICE = {
@@ -10,6 +12,9 @@ export const SERVICE = {
   constraint: (id: string) => `/diagnosis/constraints/${id}`,
   how: "/diagnosis/how-it-works",
   pricing: "/diagnosis/pricing",
+  demos: "/diagnosis/demos",
+  demo: (k: "docs" | "video" | "audit") => `/diagnosis/demos/${k}`,
+  after: "/diagnosis/after-the-audit",
   start: (id?: string) => (id ? `/start?constraint=${id}` : "/start"),
 };
 
@@ -30,8 +35,8 @@ function ConstraintMenu() {
 /** Top navigation. On the company page it points at services; inside a service it shows that service's pages. */
 export function SiteNav({ area = "service" }: { area?: "company" | "service" }) {
   const links = area === "company"
-    ? [["Services", "/#services"], ["Constraint Diagnosis", SERVICE.base]]
-    : [["How it works", SERVICE.how], ["Pricing", SERVICE.pricing]];
+    ? [["Services", "/#services"], ["Constraint Diagnosis", SERVICE.base], ["About", ABOUT_PATH]]
+    : [["How it works", SERVICE.how], ["Demos", SERVICE.demos], ["After the audit", SERVICE.after], ["Pricing", SERVICE.pricing]];
   return (
     <nav className="section nav" style={{ paddingTop: 24, paddingBottom: 12 }}>
       <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
@@ -52,7 +57,10 @@ export function SiteNav({ area = "service" }: { area?: "company" | "service" }) 
           <Link href={SERVICE.base}>{SERVICE.name}</Link>
           {CONSTRAINTS.map(c => <Link key={c.id} href={SERVICE.constraint(c.id)} className="sub">{c.title}</Link>)}
           <Link href={SERVICE.how}>How it works</Link>
+          <Link href={SERVICE.demos}>Demos</Link>
+          <Link href={SERVICE.after}>After the audit</Link>
           <Link href={SERVICE.pricing}>Pricing</Link>
+          <Link href={ABOUT_PATH}>The human behind the agents</Link>
           <Link href={SERVICE.start()}>Start free</Link>
         </div>
       </details>
@@ -72,8 +80,15 @@ export function SiteFooter() {
           <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
             <b style={{ color: BRAND.deep }}>{SERVICE.name}</b>
             <Link href={SERVICE.how}>How it works</Link>
+            <Link href={SERVICE.demos}>Demos</Link>
+            <Link href={SERVICE.after}>After the audit</Link>
             <Link href={SERVICE.pricing}>Pricing</Link>
             <Link href={SERVICE.start()}>Start free</Link>
+          </div>
+          <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+            <b style={{ color: BRAND.deep }}>shule</b>
+            <Link href={ABOUT_PATH}>The human behind the agents</Link>
+            <Link href={`${ABOUT_PATH}#agents`}>Meet {AGENTS.ryan.name} and {AGENTS.leila.name}</Link>
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
             <b style={{ color: BRAND.deep }}>Constraints</b>
@@ -86,6 +101,7 @@ export function SiteFooter() {
         </div>
         <p className="accent" style={{ margin: "14px 0 0", textAlign: "center", fontSize: 20, color: "#FFF8F3", textShadow: "0 1px 6px rgba(0,0,0,.5)" }}>“{VERSE.text}” {VERSE.ref}</p>
       </div>
+      <LeilaChat />
     </footer>
   );
 }
@@ -125,3 +141,57 @@ export const H2 = ({ children, center = true }: { children: ReactNode; center?: 
   <h2 style={{ fontSize: "clamp(30px, 4vw, 44px)", fontWeight: 800, margin: "0 0 10px", textAlign: center ? "center" : "left" }}>{children}</h2>
 );
 export { Accent };
+
+/** "human design": Ryan's work follows a method a person laid out on purpose. Links to the About page. */
+export function HumanDesign({ children = "human design" }: { children?: ReactNode }) {
+  return <Link href={ABOUT_PATH} style={{ fontWeight: 700, textDecorationThickness: 2, textUnderlineOffset: 3 }}>{children}</Link>;
+}
+
+/** One line of framing used wherever Ryan is introduced. */
+export function RyanByDesign({ style }: { style?: CSSProperties }) {
+  return (
+    <p className="muted" style={{ margin: 0, ...style }}>
+      {AGENTS.ryan.name} performs every step of the service to a purposeful <HumanDesign />: each question he asks, each handoff
+      and each finding follows a method a person laid out on purpose. Nothing is left to an AI improvising.
+    </p>
+  );
+}
+
+/** Agent avatar: an arch with the agent's initial (Ryan coral, Leila violet). */
+export function AgentBadge({ id, size = 56 }: { id: keyof typeof AGENTS; size?: number }) {
+  const bg = id === "ryan" ? BRAND.coral : BRAND.violet;
+  return (
+    <div aria-hidden style={{ width: size, height: size * 1.2, flex: "none", borderRadius: `${size / 2}px ${size / 2}px ${size / 7}px ${size / 7}px`, background: bg, color: "#fff", display: "grid", placeItems: "center", fontWeight: 800, fontSize: size * 0.42 }}>
+      {AGENTS[id].name[0]}
+    </div>
+  );
+}
+
+/** "Meet the agents" cards: used on the company page and the About page. */
+export function MeetAgents() {
+  return (
+    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 20 }}>
+      {(Object.keys(AGENTS) as (keyof typeof AGENTS)[]).map(id => {
+        const a = AGENTS[id];
+        return (
+          <article key={id} className="card" style={{ padding: 28, display: "flex", flexDirection: "column", gap: 12 }}>
+            <div style={{ display: "flex", gap: 16, alignItems: "center" }}>
+              <AgentBadge id={id} />
+              <div>
+                <h3 style={{ margin: 0, fontSize: 26, fontWeight: 800 }}>{a.name}</h3>
+                <div style={{ fontSize: 13, fontWeight: 800, letterSpacing: ".08em", textTransform: "uppercase", color: BRAND.violet }}>{a.role}</div>
+              </div>
+            </div>
+            <p className="muted" style={{ margin: 0 }}>{a.short}</p>
+            <ul style={{ margin: 0, paddingLeft: 20, display: "flex", flexDirection: "column", gap: 4 }}>
+              {a.does.map(d => <li key={d}>{d}</li>)}
+            </ul>
+            {id === "ryan"
+              ? <RyanByDesign style={{ fontSize: 15 }} />
+              : <p className="muted" style={{ margin: 0, fontSize: 15 }}>Look for the <b style={{ color: BRAND.violet }}>Ask {a.name}</b> button at the bottom of any page.</p>}
+          </article>
+        );
+      })}
+    </div>
+  );
+}

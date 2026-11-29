@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 
 export const metadata = {
   title: "shule · process interviews, docs and improvement",
-  description: "An AI interviewer talks with the people who do the work. You get living ops docs, a Lean Six Sigma audit and video guides for every major fix.",
+  description: "Ryan, our AI constraint consultant, talks with the people who do the work. You get living process docs, a waste and opportunity audit, and video guides for every major fix.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

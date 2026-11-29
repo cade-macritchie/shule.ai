@@ -1,6 +1,6 @@
 # shule
 
-An agentic service that runs from intake to finished deliverables: outreach and booking → an AI interviewer in **your own browser interview room** (Zoom + Recall optional) → interactive ops docs → a Lean Six Sigma audit → animated implementation videos. The full design is in **[SPEC.md](SPEC.md)**.
+An agentic service that runs from intake to finished deliverables: outreach and booking → **Ryan**, the AI constraint consultant, in **your own browser interview room** (Zoom + Recall optional) → wiki-style ops docs → a waste and opportunity audit → animated implementation videos. **Leila**, the sales assistant, answers prospects by website chat, phone and email. Agent names and roles live in `apps/web/lib/agents.ts`. The full design is in **[SPEC.md](SPEC.md)**.
 
 ```
 apps/web          Next.js: intake, client portal, interview room (/room), webhooks (Cal.com, Recall), live interviewer turn loop
@@ -14,6 +14,11 @@ supabase/         schema + RLS + queue RPCs + storage buckets
 ## Preview on GitHub Pages
 
 The landing page and intake form are published as a static preview at **https://cade-macritchie.github.io/shule.ai/**, rebuilt on every push to `main` (`.github/workflows/pages.yml` → `gh-pages` branch). The form is disabled there; the room, portal and APIs need the real app. Build it locally with `scripts/build-pages.sh`.
+
+## Site map (marketing)
+
+`/` company · `/about` the human behind the agents · `/diagnosis` service · `/diagnosis/how-it-works` · `/diagnosis/pricing` · `/diagnosis/after-the-audit` · `/diagnosis/demos` (+ `/docs`, `/video`, `/audit`) · `/diagnosis/constraints/<id>` · `/start`.
+The demos all draw on one fictional engagement in `apps/web/lib/demo.ts`; the video demo plays the real Remotion explainer in the browser via `@remotion/player`.
 
 ## Run it
 
@@ -38,6 +43,8 @@ cd services/worker && pip install -r requirements.txt && python worker.py
 - Remotion: the sample storyboard renders (a 59 s, 3-scene clip took about 2.5 min on 4 CPU cores; a full guide runs 4–5 min of video).
 
 ## Check before going live (needs real accounts)
+
+- **Leila**: run `supabase/migrations/0005_leila.sql`. Chat works with just `ANTHROPIC_API_KEY` (conversations are saved when Supabase is set). Phone: buy a Twilio number and point "A call comes in" at `POST /api/leila/voice`; set `TWILIO_AUTH_TOKEN` and `PUBLIC_BASE_URL` exactly as Twilio calls it (the signature covers the URL). Email: add a Resend receiving address and an `email.received` webhook to `/api/leila/email`; confirm the body fetch (`GET /emails/receiving/{id}`) and its `text`/`html`/`message_id` fields against Resend's current docs. On GitHub Pages the widget answers from the built-in FAQ only.
 
 - **Stripe**: set `NEXT_PUBLIC_VIDEO_PRICE_CENTS`, `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET`, and point a webhook at `/api/webhooks/stripe` (`checkout.session.completed`, `checkout.session.async_payment_succeeded`). Test with Stripe's test mode and `stripe trigger`.
 

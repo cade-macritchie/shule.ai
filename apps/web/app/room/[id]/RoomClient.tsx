@@ -68,10 +68,10 @@ export default function RoomClient(p: { id: string; token: string; status: strin
         <div style={{ borderRadius: "24px 24px 0 0", overflow: "hidden" }}><StainedGlass height={48} crop={640} /></div>
         <div className="card" style={{ borderTopLeftRadius: 0, borderTopRightRadius: 0, padding: 28 }}>
           <h2 style={{ marginTop: 0, fontSize: 30 }}>Hi {first}, welcome to your <Accent>process interview.</Accent></h2>
-          <p>You'll talk with an <b>AI interviewer</b> for about {bookedMin} minutes about how your work gets done: the steps, the systems, where things wait, and what goes wrong. Just talk naturally; there's no right answer.</p>
+          <p>You'll talk with <b>Ryan</b>, shule's AI constraint consultant, for about {bookedMin} minutes about how your work gets done: the steps, the systems, where things wait, and what goes wrong. Just talk naturally; there's no right answer.</p>
           <ul>
             <li>Use <b>Chrome or Edge on a computer</b>, and <b>headphones</b> if you have them.</li>
-            <li>Have the systems you use open: you can share your screen to show the interviewer.</li>
+            <li>Have the systems you use open: you can share your screen to show Ryan.</li>
             <li>The audio and any screens you share are recorded. Personal details on screen are blurred automatically.</li>
           </ul>
           <label style={{ display: "flex", gap: 10, alignItems: "flex-start", fontWeight: 400 }}>
@@ -107,7 +107,7 @@ export default function RoomClient(p: { id: string; token: string; status: strin
                 boxShadow: state === "speaking" ? "0 0 0 14px rgba(200,64,43,.25), 0 0 60px rgba(255,210,122,.35)" : "0 0 0 9px rgba(200,64,43,.18)",
                 animation: state === "speaking" ? "pulse .9s ease-in-out infinite" : state === "thinking" ? "pulse 2.4s ease-in-out infinite" : "none",
               }} />
-              <div style={{ marginTop: 18, fontSize: 22, fontWeight: 600 }}>AI interviewer</div>
+              <div style={{ marginTop: 18, fontSize: 22, fontWeight: 600 }}>Ryan · AI constraint consultant</div>
               <div style={{ opacity: .7 }}>{label}</div>
               <div style={{ margin: "16px auto 0", width: 180, height: 6, background: "rgba(255,248,243,.15)", borderRadius: 3 }}>
                 <div style={{ width: `${Math.min(100, level * 900)}%`, height: "100%", background: muted ? "#8C94B3" : BRAND.butter, borderRadius: 3, transition: "width 80ms" }} />
@@ -118,7 +118,7 @@ export default function RoomClient(p: { id: string; token: string; status: strin
           <div style={{ overflowY: "auto", background: "rgba(255,248,243,.06)", borderRadius: 24, padding: 20 }}>
             {lines.map((l, i) => (
               <p key={i} style={{ margin: "0 0 12px", color: l.who === "you" ? "#cbd5e1" : "#fff" }}>
-                <b style={{ color: l.who === "you" ? "#C3CBE6" : BRAND.butter }}>{l.who === "you" ? "You" : "Interviewer"}:</b> {l.text}
+                <b style={{ color: l.who === "you" ? "#C3CBE6" : BRAND.butter }}>{l.who === "you" ? "You" : "Ryan"}:</b> {l.text}
               </p>
             ))}
           </div>

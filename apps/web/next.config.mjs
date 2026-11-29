@@ -5,14 +5,14 @@ const pagesBase = process.env.PAGES_BASE_PATH;
 /** @type {import('next').NextConfig} */
 const config = pagesBase !== undefined
   ? {
-      transpilePackages: ["@ps/shared"],
+      transpilePackages: ["@ps/shared", "@ps/video"],
       output: "export",
       basePath: pagesBase,
       trailingSlash: true,
       images: { unoptimized: true },
     }
   : {
-      transpilePackages: ["@ps/shared"],
+      transpilePackages: ["@ps/shared", "@ps/video"],
       // prompts/ lives at the repo root and is read at runtime by API routes
       outputFileTracingIncludes: { "/api/**": ["../../prompts/**"] },
       async headers() {

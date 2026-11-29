@@ -12,7 +12,7 @@ export type Action = "none" | "ask_screen_share" | "wrap_up" | "end";
 export type Turn = { say: string; action: Action; phase: string };
 
 export const CONSENT_SCRIPT = (org: string) =>
-  `Hi, I'm the shule interviewer, an AI working with ${org}. ` +
+  `Hi, I'm Ryan, shule's AI constraint consultant, working with ${org}. ` +
   `This call is being recorded and transcribed so we can write up how your processes work. ` +
   `You can stop at any time. Is it okay with you to go ahead?`;
 
@@ -39,7 +39,7 @@ export async function decideTurn(interviewId: string, opts: { opening?: boolean 
 
   const phaseNote = opts.opening
     ? `PHASE: opening. ${who} has just joined the room and has already agreed on screen to the AI interview and the recording. ` +
-      `Greet them by first name, say in one sentence that you're an AI interviewer and that they can press End at any time, then ask the first plan question.`
+      `Greet them by first name, say in one sentence that you're Ryan, an AI constraint consultant, and that they can press End at any time, then ask the first plan question.`
     : st.phase === "consent"
       ? `PHASE: consent. You just asked for consent to record. If they clearly agreed, add <consent>yes</consent>, thank them briefly and ask the first plan question. If they declined or were unsure, add <consent>no</consent>, say a kind goodbye and use <action>end</action>.`
       : elapsed >= minutes * 0.85 && st.phase !== "wrap_up"

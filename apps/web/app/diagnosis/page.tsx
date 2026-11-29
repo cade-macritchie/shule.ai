@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Accent, BRAND } from "@/components/brand";
-import { ConstraintRow, CtaBand, H2, SERVICE, SiteFooter, SiteNav } from "@/components/site";
+import { ConstraintRow, CtaBand, H2, RyanByDesign, SERVICE, SiteFooter, SiteNav } from "@/components/site";
 import bellImg from "../textures/school-bell.webp";
 
 export const metadata = {
@@ -11,7 +11,7 @@ export const metadata = {
 
 const STEPS = [
   { n: 1, title: "Name your constraint", body: "Tell us what's holding the school back and who knows that work best. We handle invitations, booking and reminders.", bg: BRAND.blush, fg: "#A8341F" },
-  { n: 2, title: "Your people just talk", body: "A patient AI interviewer asks how the work really runs, where it waits and what goes wrong. Screen sharing welcome.", bg: "#EDE6F6", fg: "#4A2F7A" },
+  { n: 2, title: "Your people talk with Ryan", body: "Ryan, our AI constraint consultant, patiently asks how the work really runs, where it waits and what goes wrong. Screen sharing welcome.", bg: "#EDE6F6", fg: "#4A2F7A" },
   { n: 3, title: "Fix the right thing first", body: "A diagnosis of what is really holding the constraint in place, with the evidence, then a remedy for each cause, ranked by how much it frees the constraint.", bg: "#FFF0CC", fg: "#7A5200" },
 ];
 
@@ -30,8 +30,9 @@ export default function Diagnosis() {
           </p>
           <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
             <Link className="btn lg" href={SERVICE.start()}>Find my constraint</Link>
-            <Link className="btn ghost lg" href={SERVICE.how}>How it works</Link>
+            <Link className="btn ghost lg" href={SERVICE.demos}>See the demos</Link>
           </div>
+          <RyanByDesign style={{ maxWidth: 600 }} />
         </div>
         <div style={{ position: "relative", display: "grid", placeItems: "center" }}>
           <div aria-hidden className="hero-board tex-chalk" />
@@ -62,8 +63,10 @@ export default function Diagnosis() {
             </div>
           ))}
         </div>
-        <p style={{ textAlign: "center", marginTop: 20, fontWeight: 700 }}>
-          <Link href={SERVICE.how}>See the full process and what you get →</Link>
+        <p style={{ textAlign: "center", marginTop: 20, fontWeight: 700, display: "flex", gap: 24, justifyContent: "center", flexWrap: "wrap" }}>
+          <Link href={SERVICE.how}>See the full process →</Link>
+          <Link href={SERVICE.demos}>Try each deliverable →</Link>
+          <Link href={SERVICE.after}>What happens after the audit →</Link>
         </p>
       </section>
 

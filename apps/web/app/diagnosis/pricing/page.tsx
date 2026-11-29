@@ -11,9 +11,9 @@ export const metadata = {
 const FREE = [
   "Outreach, scheduling and reminders for everyone you name",
   "AI interviews in the browser, with screen sharing",
-  "Process docs: an interactive map of each flow and its procedures, with owners and systems",
-  "Lean Six Sigma diagnosis: wastes, root causes, missing practices, risk scores and an impact/effort view of every finding",
-  "A remedy for each cause, with a DMAIC roadmap and control plan",
+  "Wiki-style process docs: each flow and its procedures, with owners, systems and open questions",
+  "A waste and opportunity audit: wastes, root causes, missing practices, risk scores and an impact/effort view of every finding",
+  "A remedy for each cause, with an improvement roadmap and a control plan",
   "A questions board, and docs that update as your team answers",
   "Re-run the audit or focus an optimization on one finding",
   "A free preview video for each major problem: current state, wastes and root cause",
@@ -35,6 +35,8 @@ const FAQ = [
   ["What if nothing is actually broken?", "Then the diagnosis says so, and looks for what's missing instead. Often the constraint comes from a practice the school never started: teachers found only by word of mouth, no follow-up after tours, no tuition model. Those get a remedy too."],
   ["What's the AI prompt?", "Each unlocked remedy includes a prompt written for that fix, with your systems, fields and rules filled in. Paste it into an AI assistant and it walks your team through building it, step by step."],
   ["What's in the free preview video?", "The current state of the process, the wastes we found and the root cause, so you can see exactly what the problem is. It ends by listing what the full guide covers."],
+  ["Can you implement the fix for us?", "Yes. After the audit, Cade reads your docs and videos and you agree on a solution together. We either securely connect to the systems you already use and implement an integration, or build a new system with the guides to run it, then hand it off for your testing and approval. It's scoped and quoted once the solution is agreed."],
+  ["Who is Ryan?", "Ryan is our AI constraint consultant. He runs the interviews and writes the docs, audit and videos, following a method Cade designed step by step. He says he's an AI at the start of every interview."],
   ["Why an AI interviewer?", "It can meet each person when it suits them, ask patient follow-up questions, and turn the conversation into docs right away. People can end the interview at any time."],
   ["Who sees the recordings?", "Only the people in your organization you give portal access to. Personal details on screen are blurred automatically, and raw recordings are deleted after 30 days."],
   ["Can we edit the docs?", "Yes. Answer questions in the portal or approve pages as they are. Answers are written back into the docs."],
@@ -51,7 +53,7 @@ export default function Pricing() {
         <h1 className="h-hero" style={{ marginTop: 20, fontSize: "clamp(40px, 5.5vw, 66px)" }}>Start free. Pay only for the <Accent>remedies</Accent> you want.</h1>
         <p className="muted" style={{ fontSize: 20, maxWidth: 680, margin: "18px auto 0" }}>
           The interviews, docs, diagnosis and preview videos cost nothing. Unlocking a full remedy is the only paid step,
-          one at a time. <Link href={SERVICE.how}>How it works →</Link>
+          one at a time. <Link href={SERVICE.how}>How it works →</Link> · <Link href={SERVICE.demos}>Try the demos →</Link>
         </p>
       </header>
 

@@ -49,7 +49,7 @@ def outreach(p: dict):
             send_email(person["email"], subject, f"""
 <p>Hi {person['name'].split()[0]},</p>
 <p>{company} has asked us to document and improve a few of its processes, and you were named as someone who knows them well.</p>
-<p>The interview is a 45-minute Zoom call with our <b>AI interviewer</b>. It will ask how the work happens day to day: the steps,
+<p>The interview is a 45-minute conversation with <b>Ryan</b>, our AI constraint consultant. He will ask how the work happens day to day: the steps,
 the systems you use, where things wait, and what goes wrong. The call is recorded so the docs can be written, and any personal
 data on screen is blurred automatically.</p>
 <p><a href="{link}">Choose a time →</a></p>
@@ -198,7 +198,7 @@ def recall_media(iv: dict, work: Path) -> list[dict]:
     # Prefer Recall's post-call (diarized) transcript over the live one.
     if urls["transcript"]:
         download(urls["transcript"], work / "transcript.json")
-        bot_name = os.environ.get("BOT_NAME", "shule interviewer")
+        bot_name = os.environ.get("BOT_NAME", "Ryan (shule AI)")
         rows = []
         for seg in json.loads((work / "transcript.json").read_text()):
             words = seg.get("words") or []

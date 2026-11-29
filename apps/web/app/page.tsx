@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Accent, BRAND } from "@/components/brand";
-import { CtaBand, H2, SERVICE, SERVE, SiteFooter, SiteNav } from "@/components/site";
+import { CtaBand, H2, HumanDesign, MeetAgents, SERVICE, SERVE, SiteFooter, SiteNav } from "@/components/site";
 import { CONSTRAINTS } from "@/lib/constraints";
 import bellImg from "./textures/school-bell.webp";
 
@@ -22,8 +22,8 @@ export default function Company() {
           <span className="eyebrow" style={{ alignSelf: "flex-start" }}>For Christian schools, colleges and seminaries</span>
           <h1 className="h-hero">Help your school run in <Accent>good order.</Accent></h1>
           <p className="muted" style={{ margin: 0, fontSize: 20, maxWidth: 600 }}>
-            shule helps Christian schools find what's holding their mission back and fix it, using AI-led interviews
-            with the people who do the work and proven process improvement.
+            shule helps Christian schools find what's holding their mission back and fix it. Our AI agents interview the
+            people who do the work and find the waste, following a <HumanDesign>purposeful human design</HumanDesign> for every step.
           </p>
           <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
             <Link className="btn lg" href="#services">Our services</Link>
@@ -48,11 +48,12 @@ export default function Company() {
             <h3 style={{ margin: 0, fontSize: 34, fontWeight: 800, letterSpacing: "-.02em" }}>{SERVICE.name}</h3>
             <p className="muted" style={{ margin: 0, fontSize: 17 }}>
               Find the one constraint holding the school back, see what's causing it, and get a remedy for each cause:
-              docs, a Lean Six Sigma diagnosis, short videos and a step-by-step build guide with an AI prompt.
+              wiki-style docs, a waste and opportunity audit, short videos and a step-by-step build guide with an AI prompt.
+              Then, if you want, we implement the fix with you.
             </p>
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 6 }}>
               <Link className="btn" href={SERVICE.base}>Explore {SERVICE.name}</Link>
-              <Link className="btn ghost" href={SERVICE.pricing}>Pricing</Link>
+              <Link className="btn ghost" href={SERVICE.demos}>Try the demos</Link>
             </div>
           </div>
           <div className="tex-chalk" style={{ padding: 28, display: "flex", flexDirection: "column", gap: 10, justifyContent: "center" }}>
@@ -64,6 +65,14 @@ export default function Company() {
             ))}
           </div>
         </article>
+      </section>
+
+      <section id="agents" className="section" style={{ paddingTop: 64 }}>
+        <H2>Meet the <Accent>agents.</Accent></H2>
+        <p className="muted" style={{ textAlign: "center", margin: "0 auto 28px", maxWidth: 640, fontSize: 18 }}>
+          Two AI agents do the legwork. A person designed every step they take. <Link href="/about">Meet the human behind the agents →</Link>
+        </p>
+        <MeetAgents />
       </section>
 
       <section className="section cols3" style={{ paddingTop: 64 }}>
