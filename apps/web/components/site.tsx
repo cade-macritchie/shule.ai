@@ -88,7 +88,7 @@ export function SiteFooter() {
           <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
             <b style={{ color: BRAND.deep }}>shule</b>
             <Link href={ABOUT_PATH}>The human behind the agents</Link>
-            <Link href={`${ABOUT_PATH}#agents`}>Meet {AGENTS.ryan.name} and {AGENTS.leila.name}</Link>
+            <Link href={`${ABOUT_PATH}#ryan`}>Meet {AGENTS.ryan.name}</Link>
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
             <b style={{ color: BRAND.deep }}>Constraints</b>
@@ -157,7 +157,7 @@ export function RyanByDesign({ style }: { style?: CSSProperties }) {
   );
 }
 
-/** Agent avatar: an arch with the agent's initial (Ryan coral, Leila violet). */
+/** Agent avatar: an arch with the agent's initial. */
 export function AgentBadge({ id, size = 56 }: { id: keyof typeof AGENTS; size?: number }) {
   const bg = id === "ryan" ? BRAND.coral : BRAND.violet;
   return (
@@ -167,31 +167,27 @@ export function AgentBadge({ id, size = 56 }: { id: keyof typeof AGENTS; size?: 
   );
 }
 
-/** "Meet the agents" cards: used on the company page and the About page. */
-export function MeetAgents() {
+/** Ryan's card: the agent that delivers the service. Used on the company page and the About page. */
+export function MeetRyan() {
+  const a = AGENTS.ryan;
   return (
-    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 20 }}>
-      {(Object.keys(AGENTS) as (keyof typeof AGENTS)[]).map(id => {
-        const a = AGENTS[id];
-        return (
-          <article key={id} className="card" style={{ padding: 28, display: "flex", flexDirection: "column", gap: 12 }}>
-            <div style={{ display: "flex", gap: 16, alignItems: "center" }}>
-              <AgentBadge id={id} />
-              <div>
-                <h3 style={{ margin: 0, fontSize: 26, fontWeight: 800 }}>{a.name}</h3>
-                <div style={{ fontSize: 13, fontWeight: 800, letterSpacing: ".08em", textTransform: "uppercase", color: BRAND.violet }}>{a.role}</div>
-              </div>
-            </div>
-            <p className="muted" style={{ margin: 0 }}>{a.short}</p>
-            <ul style={{ margin: 0, paddingLeft: 20, display: "flex", flexDirection: "column", gap: 4 }}>
-              {a.does.map(d => <li key={d}>{d}</li>)}
-            </ul>
-            {id === "ryan"
-              ? <RyanByDesign style={{ fontSize: 15 }} />
-              : <p className="muted" style={{ margin: 0, fontSize: 15 }}>Look for the <b style={{ color: BRAND.violet }}>Ask {a.name}</b> button at the bottom of any page.</p>}
-          </article>
-        );
-      })}
-    </div>
+    <article className="card" style={{ padding: 32, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 28, maxWidth: 1000, margin: "0 auto" }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+        <div style={{ display: "flex", gap: 16, alignItems: "center" }}>
+          <AgentBadge id="ryan" />
+          <div>
+            <h3 style={{ margin: 0, fontSize: 28, fontWeight: 800 }}>{a.name}</h3>
+            <div style={{ fontSize: 13, fontWeight: 800, letterSpacing: ".08em", textTransform: "uppercase", color: BRAND.violet }}>{a.role}</div>
+          </div>
+        </div>
+        <p className="muted" style={{ margin: 0, fontSize: 17 }}>{a.short}</p>
+        <ul style={{ margin: 0, paddingLeft: 20, display: "flex", flexDirection: "column", gap: 4 }}>
+          {a.does.map(d => <li key={d}>{d}</li>)}
+        </ul>
+      </div>
+      <div style={{ background: BRAND.blush, borderRadius: "28px 28px 12px 12px", padding: 24, alignSelf: "center" }}>
+        <RyanByDesign style={{ fontSize: 17, color: BRAND.deep }} />
+      </div>
+    </article>
   );
 }

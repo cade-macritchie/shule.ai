@@ -12,15 +12,10 @@ export const AGENTS = {
       "Writes the docs, the waste and opportunity audit, and the videos",
     ],
   },
+  // Leila is ancillary: the chat/phone/email assistant for prospects, not part of the service itself.
   leila: {
     name: "Leila",
     role: "AI assistant for questions about shule",
-    short: "Answers questions about the service by chat, phone or email, any time.",
-    does: [
-      "Answers questions about the service, pricing and privacy",
-      "Helps you work out which constraint sounds like your school",
-      "Emails you a summary, or passes you to Cade",
-    ],
   },
 } as const;
 

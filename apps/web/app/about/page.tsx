@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Accent, BRAND } from "@/components/brand";
-import { CtaBand, H2, MeetAgents, SERVICE, SiteFooter, SiteNav } from "@/components/site";
+import { CtaBand, H2, MeetRyan, SERVICE, SiteFooter, SiteNav } from "@/components/site";
 import { AGENTS } from "@/lib/agents";
 
 export const metadata = {
@@ -31,7 +31,7 @@ export default function About() {
           <span className="eyebrow" style={{ alignSelf: "flex-start" }}>About shule</span>
           <h1 className="h-hero" style={{ fontSize: "clamp(42px, 5.6vw, 70px)" }}>The human behind the <Accent>agents.</Accent></h1>
           <p className="muted" style={{ margin: 0, fontSize: 20, maxWidth: 620 }}>
-            {AGENTS.ryan.name} and {AGENTS.leila.name} do the legwork. I'm Cade, and I designed every step they take, so the work
+            {AGENTS.ryan.name}, our AI constraint consultant, does the legwork. I'm Cade, and I designed every step he takes, so the work
             your school gets follows a method someone thought through on purpose, start to finish.
           </p>
           <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
@@ -82,10 +82,10 @@ export default function About() {
         </div>
       </section>
 
-      <section id="agents" className="section" style={{ paddingTop: 64 }}>
-        <H2>Meet the <Accent>agents.</Accent></H2>
-        <p className="muted" style={{ textAlign: "center", margin: "0 auto 26px", maxWidth: 600, fontSize: 18 }}>Both say they're AI, every time.</p>
-        <MeetAgents />
+      <section id="ryan" className="section" style={{ paddingTop: 64 }}>
+        <H2>Meet <Accent>Ryan.</Accent></H2>
+        <p className="muted" style={{ textAlign: "center", margin: "0 auto 26px", maxWidth: 600, fontSize: 18 }}>He tells everyone he's an AI, every time.</p>
+        <MeetRyan />
         <p style={{ textAlign: "center", marginTop: 22, fontWeight: 700 }}><Link href={SERVICE.after}>What I do personally after the audit →</Link></p>
       </section>
 

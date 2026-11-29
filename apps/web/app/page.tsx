@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Accent, BRAND } from "@/components/brand";
-import { CtaBand, H2, HumanDesign, MeetAgents, SERVICE, SERVE, SiteFooter, SiteNav } from "@/components/site";
+import { CtaBand, H2, HumanDesign, MeetRyan, SERVICE, SERVE, SiteFooter, SiteNav } from "@/components/site";
 import { CONSTRAINTS } from "@/lib/constraints";
 import bellImg from "./textures/school-bell.webp";
 
@@ -67,12 +67,12 @@ export default function Company() {
         </article>
       </section>
 
-      <section id="agents" className="section" style={{ paddingTop: 64 }}>
-        <H2>Meet the <Accent>agents.</Accent></H2>
+      <section id="ryan" className="section" style={{ paddingTop: 64 }}>
+        <H2>Meet <Accent>Ryan.</Accent></H2>
         <p className="muted" style={{ textAlign: "center", margin: "0 auto 28px", maxWidth: 640, fontSize: 18 }}>
-          Two AI agents do the legwork. A person designed every step they take. <Link href="/about">Meet the human behind the agents →</Link>
+          Our AI constraint consultant does the legwork. A person designed every step he takes. <Link href="/about">Meet the human behind the agents →</Link>
         </p>
-        <MeetAgents />
+        <MeetRyan />
       </section>
 
       <section className="section cols3" style={{ paddingTop: 64 }}>
