@@ -1,6 +1,6 @@
 # shule
 
-An agentic service that runs from intake to finished deliverables: outreach and booking → **Ryan**, the AI constraint consultant, in **your own browser interview room** (Zoom + Recall optional) → wiki-style ops docs → a waste and opportunity audit → animated implementation videos. **Leila**, the sales assistant, answers prospects by website chat, phone and email. Agent names and roles live in `apps/web/lib/agents.ts`. The full design is in **[SPEC.md](SPEC.md)**.
+An agentic service that runs from intake to finished deliverables: outreach and booking → **Ryan**, the AI constraint consultant, in **your own browser interview room** (Zoom + Recall optional) → wiki-style ops docs → a waste and opportunity audit → animated implementation videos. **Leila**, the sales assistant, answers prospects by website chat, phone (jambonz) and email. Agent names and roles live in `apps/web/lib/agents.ts`. The full design is in **[SPEC.md](SPEC.md)**.
 
 ```
 apps/web          Next.js: intake, client portal, interview room (/room), webhooks (Cal.com, Recall), live interviewer turn loop
@@ -44,7 +44,7 @@ cd services/worker && pip install -r requirements.txt && python worker.py
 
 ## Check before going live (needs real accounts)
 
-- **Leila**: run `supabase/migrations/0005_leila.sql`. Chat works with just `ANTHROPIC_API_KEY` (conversations are saved when Supabase is set). Phone: buy a Twilio number and point "A call comes in" at `POST /api/leila/voice`; set `TWILIO_AUTH_TOKEN` and `PUBLIC_BASE_URL` exactly as Twilio calls it (the signature covers the URL). Email: add a Resend receiving address and an `email.received` webhook to `/api/leila/email`; confirm the body fetch (`GET /emails/receiving/{id}`) and its `text`/`html`/`message_id` fields against Resend's current docs. On GitHub Pages the widget answers from the built-in FAQ only.
+- **Leila**: run `supabase/migrations/0005_leila.sql`. Chat works with just `ANTHROPIC_API_KEY` (conversations are saved when Supabase is set). Phone runs on **jambonz** (open source, MIT; self-host or jambonz.cloud): add your carrier (SIP trunk) and phone number in the jambonz portal, choose the speech vendors, and create an application whose calling webhook is `POST /api/leila/voice` with HTTP Basic auth matching `JAMBONZ_WEBHOOK_USER` / `JAMBONZ_WEBHOOK_PASSWORD`. Leila's reply has to come back within jambonz's webhook timeout (10 s by default on jambonz.cloud); if turns feel slow, add filler audio with gather's `actionHookDelayAction`. Email: add a Resend receiving address and an `email.received` webhook to `/api/leila/email`; confirm the body fetch (`GET /emails/receiving/{id}`) and its `text`/`html`/`message_id` fields against Resend's current docs. On GitHub Pages the widget answers from the built-in FAQ only.
 
 - **Stripe**: set `NEXT_PUBLIC_VIDEO_PRICE_CENTS`, `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET`, and point a webhook at `/api/webhooks/stripe` (`checkout.session.completed`, `checkout.session.async_payment_succeeded`). Test with Stripe's test mode and `stripe trigger`.
 

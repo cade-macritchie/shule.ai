@@ -1,4 +1,4 @@
-// Leila: shule's sales assistant. One brain for three channels: web chat, phone (Twilio) and email (Resend).
+// Leila: shule's sales assistant. One brain for three channels: web chat, phone (jambonz) and email (Resend).
 // Conversations are kept in `leila_conversations` when Supabase is configured; chat still works without it.
 import Anthropic from "@anthropic-ai/sdk";
 import { db } from "./db";

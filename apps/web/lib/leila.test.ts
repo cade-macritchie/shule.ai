@@ -1,8 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { createHmac } from "node:crypto";
 import { clean, ownEmail, parseTurn, MAX_TURNS, type Msg } from "./leilaCore.ts";
-import { verifyTwilio } from "./twilio.ts";
+import { gather, heard, verifyBasic } from "./jambonz.ts";
 
 test("parseTurn reads say, lead and action", () => {
   const t = parseTurn(`<say>Happy to help.</say>\n<lead>{"name":"Ann","email":"ann@school.org"}</lead>\n<action>email_summary</action>`);
@@ -32,11 +31,16 @@ test("ownEmail understands a spoken address", () => {
   assert.equal(ownEmail({ email: "ann@school.org" }, [{ role: "user", content: "it's ann at school dot org" }]), "ann@school.org");
 });
 
-const token = "test-token", url = "https://shule.example/api/leila/voice?turn=1";
-const params = { CallSid: "CA123", From: "+15550100", SpeechResult: "How much does it cost?" };
-const sign = (u: string, p: Record<string, string>) =>
-  createHmac("sha1", token).update(u + Object.keys(p).sort().map(k => k + p[k]).join("")).digest("base64");
-test("twilio: valid signature passes", () => assert.equal(verifyTwilio(url, params, sign(url, params), token), true));
-test("twilio: changed speech fails", () => assert.equal(verifyTwilio(url, { ...params, SpeechResult: "x" }, sign(url, params), token), false));
-test("twilio: wrong URL fails", () => assert.equal(verifyTwilio(url + "&silence=1", params, sign(url, params), token), false));
-test("twilio: missing header fails", () => assert.equal(verifyTwilio(url, params, null, token), false));
+const auth = (u: string, p: string) => "Basic " + Buffer.from(`${u}:${p}`).toString("base64");
+test("jambonz: right basic auth passes", () => assert.equal(verifyBasic(auth("leila", "s3cret"), "leila", "s3cret"), true));
+test("jambonz: wrong password fails", () => assert.equal(verifyBasic(auth("leila", "nope"), "leila", "s3cret"), false));
+test("jambonz: missing header fails", () => assert.equal(verifyBasic(null, "leila", "s3cret"), false));
+test("jambonz: reads the transcript only when speech was detected", () => {
+  const speech = { alternatives: [{ transcript: " How much does it cost? " }] };
+  assert.equal(heard({ reason: "speechDetected", speech }), "How much does it cost?");
+  assert.equal(heard({ reason: "timeout", speech }), "");
+  assert.equal(heard({}), "");
+});
+test("jambonz: gather nests the prompt and posts to the hook", () => {
+  assert.deepEqual(gather("https://x/api/leila/voice?turn=1", "Hi"), { verb: "gather", input: ["speech"], actionHook: "https://x/api/leila/voice?turn=1", say: { text: "Hi" }, timeout: 10, bargein: true });
+});
