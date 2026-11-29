@@ -1,0 +1,77 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css">
+<style>
+.stage{background:#22324f}
+#board{inset:0;box-shadow:inset 0 0 0 26px #6b4a2b, inset 0 0 0 32px #3f2a16, inset 0 0 160px rgba(0,0,0,.45)}
+.w{white-space:nowrap}
+#t1{left:110px;top:150px;font-size:64px;color:var(--butter)}
+#t2{left:110px;top:240px;font-size:118px;line-height:1.02}
+.bar{position:absolute;left:0;top:0}
+.lab{position:absolute;left:0;right:0;text-align:center;font-size:66px}
+#note{right:110px;top:1460px;font-size:74px;color:#F49A8B;line-height:1.05;text-align:right}
+#panel{left:0;right:0;top:1000px;height:1000px;background:var(--warm);border-radius:520px 520px 0 0;box-shadow:0 -30px 80px rgba(0,0,0,.35)}
+#bell{left:50%;top:260px;width:460px;margin-left:-230px;transform-origin:42% 8%;filter:drop-shadow(0 30px 36px rgba(0,0,0,.5))}
+</style></head><body><div class="stage">
+  <div id="board" class="abs chalkbg"></div>
+  <div id="chalk">
+    <div id="t1" class="abs chalk w">Today's lesson:</div>
+    <div id="t2" class="abs chalk w">Where do families<br>drop off?</div>
+    <svg class="abs" style="left:0;top:0" width="1080" height="1920" id="fun">
+      <defs><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter></defs>
+      <g filter="url(#rough)" fill="none" stroke="#F4F1EA" stroke-width="7" stroke-linecap="round" stroke-dasharray="1">
+        <rect class="b" x="110" y="560" width="860" height="140" rx="70" pathLength="1"/>
+        <rect class="b" x="220" y="800" width="640" height="140" rx="70" pathLength="1"/>
+        <rect class="b" x="320" y="1040" width="440" height="140" rx="70" pathLength="1"/>
+        <rect class="b" x="400" y="1280" width="280" height="140" rx="70" pathLength="1"/>
+        <path class="a" d="M540 712 V786 M520 766 L540 788 L560 766" pathLength="1"/>
+        <path class="a" d="M540 952 V1026 M520 1006 L540 1028 L560 1006" pathLength="1"/>
+        <path class="a" d="M540 1192 V1266 M520 1246 L540 1268 L560 1246" pathLength="1"/>
+        <path id="conn" stroke="#FFD27A" stroke-width="7" d="M905 770 C960 900 975 1150 950 1420 M928 1392 L950 1424 L974 1394" pathLength="1"/>
+        <path id="circ" stroke="#FFD27A" stroke-width="9" d="M600 724 C700 690 880 716 900 752 C920 790 780 812 640 806 C520 800 470 770 500 740 C530 714 600 706 640 712" pathLength="1"/>
+      </g>
+    </svg>
+    <div class="lab abs chalk" style="top:588px">Inquiry</div>
+    <div class="lab abs chalk" style="top:828px">Tour</div>
+    <div class="lab abs chalk" style="top:1068px">Application</div>
+    <div class="lab abs chalk" style="top:1308px">Enrolled</div>
+    <div id="note" class="abs chalk">Inquiries wait <u>days</u><br>for a first reply.</div>
+  </div>
+  <img id="bell" class="abs" src="../../apps/web/app/textures/school-bell.webp">
+  <div id="panel" class="abs">
+    <div id="p1" class="abs" style="left:90px;right:90px;top:230px;text-align:center">
+      <div class="h" style="font-size:92px">We find the <span class="acc">one</span><br>thing in the way.</div>
+      <div style="font-size:40px;font-weight:600;margin-top:40px;line-height:1.4;opacity:.8">AI-led interviews with your staff.<br>A Lean Six Sigma diagnosis.<br>A remedy you can build.</div>
+    </div>
+    <div id="p2" class="abs" style="left:0;right:0;top:200px;text-align:center">
+      <div class="eyebrow">Constraint Diagnosis</div>
+      <div class="h" style="font-size:92px;margin-top:26px">Free to <span class="acc">start.</span></div>
+      <div style="display:flex;justify-content:center;margin-top:60px"><div class="pill" style="background:var(--coral);color:#fff;font-size:46px;padding:30px 64px">Start free at shule.ai</div></div>
+      <div style="display:flex;justify-content:center;margin-top:80px" data-logo="56"></div>
+    </div>
+  </div>
+</div>
+<script src="common.js"></script>
+<script>
+const DURATION = 15;
+const write = (el, p) => { el = typeof el === "string" ? $(el) : el; el.style.clipPath = `inset(-20px ${(1 - p) * 100}% -20px -20px)`; el.style.opacity = p > 0 ? 1 : 0; };
+function render(t) {
+  write("#t1", seg(t, .2, .6, x => clamp(x)));
+  write("#t2", seg(t, .8, 1.5, x => clamp(x)));
+  $$(".b").forEach((r, i) => r.style.strokeDashoffset = 1 - seg(t, 2.4 + i * .5, .6, eio));
+  $$(".a").forEach((r, i) => r.style.strokeDashoffset = 1 - seg(t, 2.8 + i * .5, .3, eio));
+  $$(".lab").forEach((l, i) => write(l, seg(t, 2.7 + i * .5, .5, x => clamp(x))));
+  $("#circ").style.strokeDashoffset = 1 - seg(t, 5.0, .7, eio);
+  $("#conn").style.strokeDashoffset = 1 - seg(t, 5.6, .6, eio);
+  write("#note", seg(t, 6.1, 1.1, x => clamp(x)));
+  // panel rises; chalk lesson clears for the bell
+  const pp = seg(t, 7.6, .7, eio);
+  $("#panel").style.transform = `translateY(${(1 - pp) * 1050}px)`;
+  $("#chalk").style.opacity = 1 - seg(t, 7.9, .5);
+  const bp = seg(t, 8.3, .5, back);
+  $("#bell").style.opacity = bp > 0 ? 1 : 0;
+  $("#bell").style.transform = `translateY(${(1 - bp) * -700}px) rotate(${ring(t, [8.75, 11.4])}deg)`;
+  show("#p1", env(t, 8.0, 11.0, .5, .35), 40);
+  show("#p2", seg(t, 11.4, .5), 40);
+  $("#p2").style.opacity = seg(t, 11.4, .5);
+}
+render(0);
+</script></body></html>

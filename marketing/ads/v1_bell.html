@@ -1,0 +1,91 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css">
+<style>
+.hl{left:80px;right:80px;top:200px;font-size:108px;text-align:left}
+.hl div{will-change:transform}
+#arch{left:90px;width:900px;top:640px;height:1000px;border-radius:450px 450px 44px 44px;overflow:hidden;box-shadow:0 40px 80px rgba(27,43,91,.28), inset 0 0 0 14px #6b4a2b, inset 0 0 0 18px #3f2a16}
+#bell{left:50%;top:230px;width:440px;margin-left:-220px;transform-origin:42% 8%;filter:drop-shadow(0 30px 36px rgba(0,0,0,.45))}
+.li{left:120px;right:60px;font-size:58px;line-height:1;white-space:nowrap}
+.li b{display:inline-block;width:62px;color:var(--butter)}
+#ring{left:68px;top:0;width:720px;height:110px}
+.step{left:100px;right:70px;font-size:62px;line-height:1.05}
+.step b{color:var(--butter)}
+#end{inset:0;background:var(--warm)}
+#endbell{left:50%;top:330px;width:520px;margin-left:-260px;transform-origin:42% 8%;filter:drop-shadow(0 30px 40px rgba(27,43,91,.3))}
+#endboard{left:190px;top:270px;width:700px;height:760px;border-radius:350px 350px 36px 36px}
+</style></head><body><div class="stage">
+  <div id="arch" class="abs chalkbg">
+    <img id="bell" class="abs" src="../../apps/web/app/textures/school-bell.webp">
+    <div id="list">
+      <div class="li abs chalk" style="top:470px"><b>1</b>Not enough students</div>
+      <div class="li abs chalk" style="top:560px"><b>2</b>Students not profitable enough</div>
+      <div class="li abs chalk" style="top:650px"><b>3</b>Can't find good teachers</div>
+      <div class="li abs chalk" style="top:740px"><b>4</b>Can't match bigger schools</div>
+      <div class="li abs chalk" style="top:830px"><b>5</b>Don't know what a student costs</div>
+      <svg id="ring" class="abs" viewBox="0 0 720 110"><path id="ringp" d="M30 62 C20 18 300 8 520 14 C690 20 720 52 690 80 C640 112 260 108 90 96 C20 90 10 60 60 40" fill="none" stroke="#FFD27A" stroke-width="7" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
+    </div>
+    <div id="steps">
+      <div class="step abs chalk" style="top:420px"><b>1.</b> AI interviews with the people who do the work</div>
+      <div class="step abs chalk" style="top:600px"><b>2.</b> A Lean Six Sigma diagnosis of the causes</div>
+      <div class="step abs chalk" style="top:780px"><b>3.</b> A step-by-step remedy for each one</div>
+    </div>
+  </div>
+  <div class="hl abs h" id="hA"><div>Inquiries are up.</div><div>Enrollment <span class="acc">isn't.</span></div></div>
+  <div class="hl abs h" id="hB"><div>What's holding</div><div>your school <span class="acc">back?</span></div></div>
+  <div class="hl abs h" id="hC"><div>Find the <span class="acc">one</span></div><div>constraint.</div></div>
+  <div class="hl abs h" id="hD"><div>Then fix <span class="acc">that</span></div><div>first.</div></div>
+  <div id="end" class="abs">
+    <div id="endboard" class="abs chalkbg"></div>
+    <img id="endbell" class="abs" src="../../apps/web/app/textures/school-bell.webp">
+    <div class="abs" style="left:0;right:0;top:1110px;text-align:center" id="e1"><div class="h" style="font-size:96px">Help your school run<br>in <span class="acc">good order.</span></div></div>
+    <div class="abs" style="left:0;right:0;top:1390px;text-align:center;font-size:40px;font-weight:600;opacity:.8" id="e2">Constraint Diagnosis for Christian schools.<br>Free to start.</div>
+    <div class="abs" style="left:0;right:0;top:1560px;display:flex;justify-content:center" id="e3"><div class="pill" style="background:var(--coral);color:#fff;font-size:46px;padding:30px 64px">Start free at shule.ai</div></div>
+    <div class="abs" style="left:0;right:0;top:1750px;display:flex;justify-content:center" data-logo="56"></div>
+  </div>
+</div>
+<script src="common.js"></script>
+<script>
+const DURATION = 15;
+function lines(id, t, a, b, stagger = .35) {
+  $$(`#${id} div`).forEach((d, i) => show(d, env(t, a + i * stagger, b, .55, .35), 60));
+}
+function render(t) {
+  // arch + bell entry
+  const ap = seg(t, 0, .5);
+  $("#arch").style.opacity = ap; $("#arch").style.transform = `translateY(${(1 - ap) * 120}px)`;
+  const shrink = seg(t, 4.5, .8, eio);
+  const bp = seg(t, .1, .45, back);
+  const by = (1 - bp) * -500 - shrink * 190, bs = 1 - shrink * .48;
+  const strikes = [.5, 7.3];
+  $("#bell").style.transform = `translateY(${by}px) scale(${bs}) rotate(${ring(t, strikes)}deg)`;
+  $("#bell").style.opacity = 1 - seg(t, 9.2, .4);
+  lines("hA", t, .3, 3.5, .8);
+  lines("hB", t, 3.8, 7.0);
+  lines("hC", t, 7.3, 9.3);
+  lines("hD", t, 9.6, 11.9);
+  // constraint list
+  $$(".li").forEach((el, i) => {
+    const p = seg(t, 5.0 + i * .32, .45);
+    const dim = i === 0 ? 1 : 1 - .6 * seg(t, 7.3, .5);
+    el.style.opacity = p * dim * (1 - seg(t, 9.2, .4));
+    el.style.transform = `translateX(${(1 - p) * -40}px)`;
+  });
+  const rp = seg(t, 7.35, .7, eio);
+  $("#ringp").style.strokeDashoffset = 1 - rp;
+  $("#ring").style.top = "438px";
+  $("#ring").style.opacity = 1 - seg(t, 9.2, .4);
+  $$(".step").forEach((el, i) => {
+    const p = env(t, 9.8 + i * .45, 11.9, .5, .3);
+    el.style.opacity = p; el.style.transform = `translateX(${(1 - p) * -40}px)`;
+  });
+  // end card
+  const ep = seg(t, 12.0, .45, eio);
+  $("#end").style.opacity = ep;
+  const eb = seg(t, 12.1, .45, back);
+  $("#endbell").style.transform = `translateY(${(1 - eb) * -260}px) rotate(${ring(t, [12.45])}deg)`;
+  $("#endboard").style.transform = `scale(${.92 + .08 * ep})`;
+  show("#e1", seg(t, 12.5, .5), 50);
+  show("#e2", seg(t, 12.85, .5), 40);
+  show("#e3", seg(t, 13.2, .5, back), 30);
+}
+render(0);
+</script></body></html>
