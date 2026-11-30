@@ -68,6 +68,23 @@ table.t { width: 100%; border-collapse: collapse; font-size: 14px; } table.t td,
 .menu-panel a.sub { padding-left: 24px; font-weight: 500; font-size: 14px; }
 .menu-panel a:hover { background: #FFF2EA; }
 .mobile-menu { display: none; }
+.menu-sub > summary { list-style: none; cursor: pointer; padding: 10px 12px; border-radius: 10px; font-weight: 600; font-size: 15px; }
+.menu-sub > summary::-webkit-details-marker { display: none; }
+.menu-sub > summary::after { content: " ▸"; font-size: 12px; }
+.menu-sub[open] > summary::after { content: " ▾"; }
+.menu-sub > a { display: block; }
+.footer-col { display: flex; flex-direction: column; gap: 6px; }
+@media (max-width: 760px) {
+  .site-footer { padding: 28px 16px 96px !important; }
+  .footer-frame { padding: 10px !important; border-radius: 18px !important; }
+  .footer-inner { display: flex !important; flex-wrap: wrap; gap: 10px 18px !important; padding: 14px 16px !important; }
+  .footer-inner > div:first-child { flex-basis: 100%; flex-direction: row !important; align-items: center; gap: 12px !important; }
+  .footer-tagline { display: none; }
+  .footer-col { flex-direction: row; flex-wrap: wrap; gap: 6px 16px; }
+  .footer-col > b { display: none; }
+  .footer-sub { display: none !important; }
+  .footer-verse { font-size: 16px !important; margin-top: 8px !important; }
+}
 @media (max-width: 900px) {
   .cols3, .hero { grid-template-columns: 1fr; }
   .nav-links { display: none; }
@@ -121,3 +138,17 @@ table.t { width: 100%; border-collapse: collapse; font-size: 14px; } table.t td,
   .wiki aside { border-right: 0 !important; border-bottom: 1px solid var(--line); }
 }
 @media (max-width: 760px) { .after-steps { grid-template-columns: 1fr !important; } }
+.mobile-demo-alt { display: none; }
+@media (max-width: 760px) {
+  .mobile-demo:not(.show-live) .mobile-demo-alt { display: block; }
+  .mobile-demo:not(.show-live) .mobile-demo-live { display: none; }
+}
+.audit-charts-toggle { display: none; }
+@media (max-width: 760px) {
+  .audit-charts-toggle { display: block; width: 100%; order: 2; }
+  .audit-charts { display: none; order: 3; }
+  .audit-charts.show { display: block; }
+  .audit-ranked { order: 1; padding: 16px !important; }
+  .audit-finding { padding: 18px !important; }
+  .audit-finding h2 { font-size: 24px !important; }
+}

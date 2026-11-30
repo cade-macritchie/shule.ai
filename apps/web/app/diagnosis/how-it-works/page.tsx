@@ -1,7 +1,9 @@
 import { Accent, BRAND } from "@/components/brand";
 import { DELIVERABLE_ART } from "@/components/DeliverableArt";
 import { CtaBand, H2, RyanByDesign, SERVICE, SiteFooter, SiteNav } from "@/components/site";
-import { CONSTRAINTS } from "@/lib/constraints";
+import { CONSTRAINTS, SOMETHING_ELSE } from "@/lib/constraints";
+import { AskLeila } from "@/components/LeilaChat";
+import { GUIDE_NAME } from "@/lib/pricing";
 import Link from "next/link";
 
 export const metadata = {
@@ -11,32 +13,32 @@ export const metadata = {
 
 const STEPS = [
   {
-    when: "5 minutes", title: "Tell us what to look at",
-    body: "Fill in a short form: the processes you want documented, why they matter, and who knows them best. Attach any existing SOPs, screenshots or exports if you have them.",
+    when: "Day 1", title: "Tell us what to look at",
+    body: "Fill in a short, 5-minute form: the processes you want documented, why they matter, and who knows them best. Attach any existing SOPs, screenshots or exports if you have them.",
   },
   {
-    when: "Same day", title: "Ryan invites your people",
+    when: "Day 1", title: "Ryan invites your people",
     body: "Each person gets a friendly email explaining what to expect and a link to book a time that suits them. We send gentle reminders, so you don't have to chase anyone.",
   },
   {
-    when: "About 45 minutes each", title: "A conversation with Ryan",
-    body: "They join from a link in their browser. No downloads, no Zoom. Ryan, our AI constraint consultant, asks how the work really happens: the steps, the systems, where things wait, and what goes wrong. They can share their screen to show it, and stop at any time.",
+    when: "Days 2–5", title: "A conversation with Ryan",
+    body: "Each person spends about 45 minutes. They join from a link in their browser. No downloads, no Zoom. Ryan, our AI constraint consultant, asks how the work really happens: the steps, the systems, where things wait, and what goes wrong. They can share their screen to show it, and stop at any time.",
   },
   {
-    when: "After each interview", title: "Your docs and diagnosis appear in your portal",
+    when: "Day 6", title: "Your docs and diagnosis appear in your portal",
     body: "Ryan turns the conversation into wiki-style process docs and a waste and opportunity audit: what is holding your constraint in place, and why. That covers broken steps and missing practices: hiring that runs only on word of mouth is a cause, even if nothing is technically broken. Each cause gets a remedy, ranked by impact. Anything we couldn't confirm becomes a short question for your team.",
   },
   {
-    when: "Free preview, then your choice", title: "Watch a free preview, unlock the remedy",
-    body: "Each major problem comes with a free preview video that shows what's happening and why. When you want the fix, unlock the full remedy: the video guide, a step-by-step build guide, and a ready-to-paste prompt so your team can implement it with an AI assistant.",
+    when: "Day 7", title: "Watch your videos, then choose how to fix it",
+    body: `Each major problem comes with a short animated video, free: what's happening, why, and what it looks like once it's fixed. When you're ready, choose your next step: we implement the fix with you, or you download a complete ${GUIDE_NAME} so your team can build it with an AI assistant.`,
   },
 ];
 
 const DELIVERABLES = [
-  { k: "Docs", title: "Docs your team will use", body: "An interactive map of how the work really runs, with owners, systems and open questions, kept current as answers come in.", bg: BRAND.blush, fg: BRAND.deep, sub: BRAND.ink2 },
-  { k: "Audit", title: "A waste and opportunity audit", body: "Wastes, root causes, missing practices and risk scores, each tied to the constraint it holds back and backed by a quote from the interview.", bg: BRAND.butter, fg: BRAND.deep, sub: BRAND.deep },
-  { k: "Remedy", title: "Videos that teach the fix", body: "A short animated guide for each major remedy: what changes, why, and what it looks like when it's working. Free preview first.", bg: BRAND.violet, fg: "#fff", sub: "#E4DAF5" },
-  { k: "Build it", title: "A step-by-step guide and an AI prompt", body: "Numbered build steps for each remedy, plus a ready-to-paste prompt so your team can implement it with an AI assistant.", bg: BRAND.deep, fg: "#fff", sub: "#D9DEEC" },
+  { k: "Docs", href: SERVICE.demo("docs"), title: "Wiki-style process documentation", body: "An interactive map of how the work really runs, with owners, systems and open questions, kept current as answers come in.", bg: BRAND.blush, fg: BRAND.deep, sub: BRAND.ink2 },
+  { k: "Audit", href: SERVICE.demo("audit"), title: "A waste and opportunity audit", body: "Wastes, root causes, missing practices and risk scores, each tied to the constraint it holds back and backed by a quote from the interview.", bg: BRAND.butter, fg: BRAND.deep, sub: BRAND.deep },
+  { k: "Remedy", href: SERVICE.demo("video"), title: "Videos that teach the fix", body: "A short animated video for each major remedy: what changes, why, and what it looks like when it's working. Free.", bg: BRAND.violet, fg: "#fff", sub: "#E4DAF5" },
+  { k: "Build it", href: SERVICE.after, title: "An AI agent-ready implementation guide", body: "Optional and paid: numbered build steps for a remedy, with your systems, fields and rules filled in, plus a ready-to-paste prompt so your team can build it with an AI assistant. Or we implement it with you.", bg: BRAND.deep, fg: "#fff", sub: "#D9DEEC" },
 ];
 
 export default function HowItWorks() {
@@ -74,7 +76,7 @@ export default function HowItWorks() {
         <H2>Broken, or <Accent>missing?</Accent></H2>
         <p className="muted" style={{ textAlign: "center", maxWidth: 680, margin: "0 auto 28px", fontSize: 18 }}>
           Sometimes the process works fine and the constraint comes from something the school has never started doing.
-          The diagnosis looks for both: what to fix, and what to begin.
+          The diagnosis looks for both: what to fix, and what to begin. A few examples of each:
         </p>
         <div className="tex-chalk" style={{ borderRadius: 28, padding: 20, boxShadow: "inset 0 0 0 8px #6B4226, inset 0 0 60px rgba(0,0,0,.45)" }}>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 14, padding: 12 }}>
@@ -85,6 +87,11 @@ export default function HowItWorks() {
                 <p style={{ margin: 0, fontSize: 14, color: BRAND.ink2 }}><b style={{ color: BRAND.violet }}>Start what's missing:</b> {m.missing}</p>
               </Link>
             ))}
+            <AskLeila prompt={SOMETHING_ELSE.prompt} style={{ background: "rgba(255,248,243,.12)", border: "2px dashed rgba(255,248,243,.7)", borderRadius: 18, padding: 20, display: "flex", flexDirection: "column", gap: 10, textAlign: "left", color: "#FFF8F3" }}>
+              <h3 style={{ margin: 0, fontSize: 18, fontWeight: 800 }}>{SOMETHING_ELSE.title}?</h3>
+              <p style={{ margin: 0, fontSize: 14 }}>{SOMETHING_ELSE.symptom}</p>
+              <b>Ask Leila →</b>
+            </AskLeila>
           </div>
         </div>
       </section>
@@ -94,12 +101,13 @@ export default function HowItWorks() {
         <p className="muted" style={{ textAlign: "center", margin: "0 auto 28px", maxWidth: 640, fontSize: 18 }}>What you get. <Link href={SERVICE.demos}>Try each one in the demos →</Link> · <Link href={SERVICE.pricing}>What's free →</Link></p>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))", gap: 18 }}>
           {DELIVERABLES.map((d, i) => { const Art = DELIVERABLE_ART[i]; return (
-            <div key={d.title} style={{ background: d.bg, color: d.fg, borderRadius: "120px 120px 24px 24px", padding: "48px 20px 28px", textAlign: "center", display: "flex", flexDirection: "column", gap: 10 }}>
+            <Link key={d.title} href={d.href} style={{ background: d.bg, color: d.fg, borderRadius: "120px 120px 24px 24px", padding: "48px 20px 28px", textAlign: "center", display: "flex", flexDirection: "column", gap: 10, textDecoration: "none" }}>
               <div style={{ borderRadius: 16, overflow: "hidden", boxShadow: "0 8px 20px rgba(27,43,91,.14)", marginBottom: 6 }}><Art /></div>
               <div style={{ fontSize: 12, fontWeight: 800, letterSpacing: ".1em", textTransform: "uppercase", color: d.sub, opacity: .85 }}>{i + 1} · {d.k}</div>
               <h3 style={{ margin: 0, fontSize: 21, fontWeight: 800 }}>{d.title}</h3>
               <p style={{ margin: 0, color: d.sub }}>{d.body}</p>
-            </div>
+              <span style={{ fontWeight: 800, marginTop: "auto" }}>{d.k === "Build it" ? "How implementation works →" : "Try the demo →"}</span>
+            </Link>
           ); })}
         </div>
       </section>

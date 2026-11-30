@@ -35,7 +35,7 @@ export default function About() {
             your school gets follows a method someone thought through on purpose, start to finish.
           </p>
           <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
-            <Link className="btn lg" href={SERVICE.start()}>Start free</Link>
+            <Link className="btn lg" href={SERVICE.start()}>Free audit</Link>
             <Link className="btn ghost lg" href="#design">How the agents are designed</Link>
           </div>
         </div>

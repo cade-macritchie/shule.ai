@@ -11,9 +11,12 @@ type Filter = "all" | "broken" | "missing";
 export function AuditDemo() {
   const [filter, setFilter] = useState<Filter>("all");
   const [pick, setPick] = useState(FINDINGS[0].id);
+  const [showMatrix, setShowMatrix] = useState(false);   // phones only: the charts start collapsed
+  const [detailOpen, setDetailOpen] = useState(true);    // phones: root causes, whys and risk start collapsed
   useEffect(() => {
     const f = new URLSearchParams(window.location.search).get("f");
     if (f && findingById(f)) setPick(f);
+    if (window.matchMedia("(max-width: 760px)").matches) setDetailOpen(false);
   }, []);
   const rows = useMemo(() => FINDINGS.filter(f => filter === "all" || f.kind === filter), [filter]);
   const fd = findingById(pick)!;
@@ -44,34 +47,35 @@ export function AuditDemo() {
         ))}
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: 20 }}>
-        <div className="card">
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(320px, 100%), 1fr))", gap: 20 }}>
+        <button className="btn ghost audit-charts-toggle" onClick={() => setShowMatrix(v => !v)} aria-expanded={showMatrix}>
+          {showMatrix ? "Hide the charts" : "Show the impact/effort matrix and waste map"}
+        </button>
+        <div className={`card audit-charts${showMatrix ? " show" : ""}`}>
           <h3 style={{ margin: "0 0 4px" }}>Impact vs effort</h3>
           <p className="muted" style={{ margin: "0 0 10px", fontSize: 14 }}>Bubble size is the risk score; red is a major finding. Click a bubble.</p>
           <FindingsMatrix rows={rows} onPick={select} />
+          <h4 style={{ margin: "18px 0 8px" }}>Where the waste is</h4>
+          <WasteHeat rows={FINDINGS.filter(f => f.kind === "broken")} />
         </div>
-        <div className="card" style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+        <div className="card audit-ranked" style={{ display: "flex", flexDirection: "column", gap: 12 }}>
           <h3 style={{ margin: 0 }}>Ranked by how much each frees the constraint</h3>
           {rows.map(r => (
             <button key={r.id} onClick={() => select(r.id)} style={{ textAlign: "left", border: r.id === pick ? `2px solid ${BRAND.coral}` : "1px solid var(--line)", background: "#fff", borderRadius: 14, padding: "10px 14px", cursor: "pointer", font: "inherit", color: "inherit" }}>
               <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
                 <b>#{r.rank}</b> <span style={{ fontWeight: 700 }}>{r.title}</span>
               </div>
-              <div style={{ marginTop: 4 }}>
+              <div style={{ marginTop: 4, display: "flex", flexWrap: "wrap", gap: 4 }}>
                 <span className={`pill ${r.kind === "missing" ? "" : "red"}`}>{r.kind === "missing" ? "missing practice" : "waste"}</span>
                 <span className="pill amber">{r.quadrant}</span>
                 <span className="pill">risk {r.rpn}</span>
               </div>
             </button>
           ))}
-          <div style={{ marginTop: 6 }}>
-            <h4 style={{ margin: "0 0 8px" }}>Where the waste is</h4>
-            <WasteHeat rows={FINDINGS.filter(f => f.kind === "broken")} />
-          </div>
         </div>
       </div>
 
-      <section id="finding" className="card" style={{ padding: 28, scrollMarginTop: 20 }}>
+      <section id="finding" className="card audit-finding" style={{ padding: 28, scrollMarginTop: 20 }}>
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
           <span className={`pill ${fd.kind === "missing" ? "" : "red"}`}>{fd.kind === "missing" ? "Opportunity: something's missing" : "Waste: something's broken"}</span>
           <span className="pill amber">{fd.quadrant}</span>
@@ -80,7 +84,8 @@ export function AuditDemo() {
         <h2 style={{ margin: "10px 0 6px", fontSize: 30, fontWeight: 800 }}>#{fd.rank} {fd.title}</h2>
         <p style={{ fontSize: 18, margin: "0 0 18px", maxWidth: 820 }}>{fd.summary}</p>
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 18 }}>
+        {!detailOpen && <button className="btn ghost" style={{ marginBottom: 14 }} onClick={() => setDetailOpen(true)}>Show root causes, “why?” and risk score</button>}
+        {detailOpen && <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(260px, 100%), 1fr))", gap: 18 }}>
           <div>
             <h4 style={{ margin: "0 0 8px" }}>Root causes</h4>
             <ul style={{ margin: 0, paddingLeft: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 6 }}>
@@ -107,14 +112,14 @@ export function AuditDemo() {
             <p className="muted" style={{ fontSize: 13, margin: "8px 0 0" }}>How bad it is × how often it happens × how hard it is to catch (each out of 10).</p>
             {fd.waste.length > 0 && fd.kind === "broken" && <p style={{ margin: "10px 0 0" }}>{fd.waste.map(w => <span key={w} className="pill red">{w}</span>)}</p>}
           </div>
-        </div>
+        </div>}
 
         <blockquote style={{ margin: "22px 0", padding: "12px 16px", borderLeft: `4px solid ${BRAND.coral}`, background: "#FFF8F3", borderRadius: "0 12px 12px 0" }}>
           <span className="accent" style={{ fontSize: 22, color: BRAND.deep }}>“{fd.quote.text}”</span>
           <div className="muted" style={{ fontSize: 13 }}>{fd.quote.who}</div>
         </blockquote>
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 18 }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(260px, 100%), 1fr))", gap: 18 }}>
           {fd.metric && (
             <div style={{ background: "#FFF0CC", borderRadius: 16, padding: 18 }}>
               <div style={{ fontSize: 12, fontWeight: 800, letterSpacing: ".08em", textTransform: "uppercase", color: "#7A5200" }}>{fd.metric.label} ({fd.metric.source})</div>
