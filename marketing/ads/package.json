@@ -1,0 +1,10 @@
+{
+  "name": "shule-ads",
+  "private": true,
+  "description": "Ad creative sources: fonts for the HTML ad pages",
+  "dependencies": {
+    "@fontsource/caveat": "^5.0.0",
+    "@fontsource/instrument-serif": "^5.0.0",
+    "@fontsource/plus-jakarta-sans": "^5.0.0"
+  }
+}

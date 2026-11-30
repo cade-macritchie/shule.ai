@@ -1,0 +1,82 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css">
+<style>
+.stage{background:radial-gradient(1200px 900px at 50% 30%, #26397a 0%, #1B2B5B 60%, #141f45 100%);color:var(--warm)}
+.hl{left:80px;right:80px;top:170px;font-size:104px}
+.dk .acc{color:var(--butter)}
+#room{left:70px;right:70px;top:560px;height:1080px;background:var(--warm);border-radius:48px;color:var(--deep);overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.45)}
+#bar{height:120px;display:flex;align-items:center;gap:20px;padding:0 40px;border-bottom:2px solid #f0e2d8;font-size:34px;font-weight:800}
+#rec{margin-left:auto;font-size:28px;color:var(--coral);display:flex;gap:12px;align-items:center}
+#rec i{width:18px;height:18px;border-radius:50%;background:var(--coral);display:inline-block}
+#wave{left:40px;right:40px;top:150px;height:90px;display:flex;gap:8px;align-items:center;justify-content:center}
+#wave span{width:12px;border-radius:6px;background:var(--violet)}
+.bub{max-width:760px;font-size:38px;line-height:1.3;padding:28px 34px;border-radius:34px;font-weight:600}
+.q{left:40px;background:var(--deep);color:var(--warm);border-bottom-left-radius:8px}
+.a{right:40px;background:var(--blush);color:var(--deep);border-bottom-right-radius:8px}
+.who{font-size:24px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.6;margin-bottom:8px}
+#found{left:50%;top:1550px;transform-origin:50% 50%;background:var(--butter);color:var(--deep);font-size:40px;font-weight:800;padding:22px 40px 22px 30px;border-radius:999px;display:flex;align-items:center;gap:16px;white-space:nowrap;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+#found img{width:64px;transform-origin:42% 8%}
+.card{left:80px;right:80px;height:300px;background:var(--warm);color:var(--deep);border-radius:200px 200px 28px 28px;padding:70px 60px 0;text-align:center}
+.card .k{font-size:28px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.card .v{font-size:48px;font-weight:800;letter-spacing:-.02em;line-height:1.15;margin-top:14px}
+#end{inset:0}
+</style></head><body><div class="stage dk">
+  <div class="hl abs h" id="hA" style="top:740px;font-size:106px"><div>Your best process</div><div>lives in <span class="acc">one</span></div><div>person's head.</div></div>
+  <div class="hl abs h" id="hB" style="top:220px"><div>We <span class="acc">interview</span> them.</div></div>
+  <div id="room" class="abs">
+    <div id="bar">${MARK}<span>Interview room</span><span id="rec"><i></i>REC <span id="clk">00:00</span></span></div>
+    <div id="wave" class="abs"></div>
+    <div class="bub q abs" style="top:290px" id="q1"><div class="who">shule interviewer</div>Walk me through what happens when a family inquires.</div>
+    <div class="bub a abs" style="top:520px" id="a1"><div class="who">Admissions office</div><span data-type="It lands in the front office inbox. Whoever's free replies."></span></div>
+    <div class="bub q abs" style="top:740px" id="q2"><div class="who">shule interviewer</div>How long does a family usually wait for that reply?</div>
+    <div class="bub a abs" style="top:960px" id="a2"><span data-type="Honestly? A few days."></span></div>
+  </div>
+  <div id="found" class="abs"><img src="../../apps/web/app/textures/school-bell.webp">Constraint found: first reply time</div>
+  <div id="cards">
+    <div class="hl abs h" id="hC" style="top:220px"><div>Then you <span class="acc">get:</span></div></div>
+    <div class="card abs" style="top:560px"><div class="k" style="color:var(--coral)">Docs</div><div class="v">How the work really runs,<br>written down.</div></div>
+    <div class="card abs" style="top:920px"><div class="k" style="color:var(--violet)">Diagnosis</div><div class="v">The constraint and its causes,<br>by Lean Six Sigma.</div></div>
+    <div class="card abs" style="top:1280px"><div class="k" style="color:#B07A12">Remedies</div><div class="v">A build guide, an AI prompt<br>and short videos.</div></div>
+  </div>
+  <div id="end" class="abs">
+    <div class="abs h" id="e1" style="left:0;right:0;top:560px;text-align:center;font-size:100px">Interviews, docs<br>and the diagnosis<br>are <span class="acc">free.</span></div>
+    <div class="abs" id="e2" style="left:0;right:0;top:1000px;text-align:center;font-size:40px;font-weight:600;color:#C3CBE6">Constraint Diagnosis for Christian schools.<br>Pay only for the remedies you choose.</div>
+    <div class="abs" id="e3" style="left:0;right:0;top:1210px;display:flex;justify-content:center"><div class="pill" style="background:var(--coral);color:#fff;font-size:46px;padding:30px 64px">Start free at shule.ai</div></div>
+    <div class="abs" id="e4" style="left:0;right:0;top:1680px;display:flex;justify-content:center" ><div style="background:var(--warm);border-radius:999px;padding:18px 44px" data-logo="56"></div></div>
+  </div>
+</div>
+<script src="common.js"></script>
+<script>
+const DURATION = 15;
+$("#bar").innerHTML = $("#bar").innerHTML.replace("${MARK}", mark(64));
+for (let i = 0; i < 40; i++) $("#wave").appendChild(document.createElement("span"));
+function render(t) {
+  $$("#hA div").forEach((d, i) => show(d, env(t, .2 + i * .35, 2.9, .5, .35), 60));
+  show("#hB", env(t, 3.2, 8.9, .5, .35), 50);
+  const rp = env(t, 3.3, 8.9, .6, .4);
+  $("#room").style.opacity = rp; $("#room").style.transform = `translateY(${(1 - rp) * 160}px)`;
+  $("#clk").textContent = "00:" + String(Math.floor(Math.max(0, t - 3.3) * 2.4) + 12).padStart(2, "0");
+  // waveform: active while the interviewer asks
+  const talking = Math.max(env(t, 3.8, 5.0, .2, .3), env(t, 6.3, 7.3, .2, .3));
+  $$("#wave span").forEach((s, i) => {
+    const h = 10 + talking * (30 + 30 * Math.sin(i * .7 + t * 11) * Math.sin(i * .23 + t * 4.3) ** 2 + 18 * Math.sin(i * 1.9 + t * 17));
+    s.style.height = Math.max(10, h) + "px"; s.style.opacity = .35 + .65 * talking;
+  });
+  [["#q1", 3.8], ["#a1", 5.0], ["#q2", 6.3], ["#a2", 7.3]].forEach(([s, a]) => show(s, seg(t, a, .45, back), 40));
+  $$("[data-type]").forEach((el, i) => {
+    const full = el.dataset.type, a = i ? 7.4 : 5.1, n = Math.round(clamp((t - a) / (i ? .6 : 1.0)) * full.length);
+    el.innerHTML = full.slice(0, n) + `<span style="opacity:0">${full.slice(n)}</span>`;
+  });
+  const fp = env(t, 8.1, 8.9, .45, .35);
+  $("#found").style.opacity = fp;
+  $("#found").style.transform = `translateX(-50%) scale(${.6 + .4 * back(seg(t, 8.1, .45, x => clamp(x)))})`;
+  $("#found img").style.transform = `rotate(${ring(t, [8.2])}deg)`;
+  $("#found").style.top = "1680px";
+  show("#hC", env(t, 9.1, 12.0, .45, .35), 50);
+  $$(".card").forEach((c, i) => show(c, env(t, 9.3 + i * .4, 12.0, .5, .35), 120));
+  show("#e1", seg(t, 12.3, .5), 50);
+  show("#e2", seg(t, 12.7, .5), 40);
+  show("#e3", seg(t, 13.0, .5, back), 30);
+  show("#e4", seg(t, 13.2, .5), 20);
+}
+render(0);
+</script></body></html>
