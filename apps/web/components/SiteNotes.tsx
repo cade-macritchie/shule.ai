@@ -77,6 +77,11 @@ export function SiteNotes() {
     setNotes(load());
   }, []);
 
+  const toggle = (v: boolean) => {
+    try { if (v) localStorage.setItem(UNLOCK, "1"); else localStorage.removeItem(UNLOCK); } catch { /* private mode: lasts this visit */ }
+    setOn(v); setOpen(v); setPicking(false); setDraft(null);
+  };
+
   const update = useCallback((fn: (n: Note[]) => Note[]) => setNotes(prev => { const next = fn(prev); save(next); return next; }), []);
 
   // Pick mode: the next tap on the page chooses the element instead of clicking it.
@@ -125,7 +130,13 @@ export function SiteNotes() {
   const unsent = useMemo(() => notes.filter(n => !n.sent), [notes]);
   const here = unsent.filter(n => n.page === path);
 
-  if (!SITE_NOTES_ENABLED || !on || SITE_NOTES_SKIP.some(r => r.test(path))) return null;
+  if (!SITE_NOTES_ENABLED || SITE_NOTES_SKIP.some(r => r.test(path))) return null;
+  if (!on) return (
+    <button id={ROOT_ID} onClick={() => toggle(true)} title="Turn on notes mode to leave review notes on this site"
+      style={{ position: "fixed", left: 16, bottom: 16, zIndex: 75, border: "1px solid #E5D3C6", borderRadius: 999, padding: "7px 12px", background: "rgba(255,255,255,.92)", color: "#1B2B5B", font: "700 12px var(--sans)", cursor: "pointer", boxShadow: "0 4px 14px rgba(27,43,91,.15)" }}>
+      ✎ Notes mode
+    </button>
+  );
 
   const base = window.location.origin + (process.env.NEXT_PUBLIC_BASE_PATH ?? "");
   const addNote = () => {
@@ -188,7 +199,11 @@ export function SiteNotes() {
         <section aria-label="Site notes" style={{ position: "fixed", left: 20, bottom: 76, zIndex: 75, width: "min(380px, calc(100vw - 40px))", maxHeight: "min(620px, calc(100vh - 110px))", overflowY: "auto", background: "#fff", borderRadius: 18, boxShadow: "0 18px 48px rgba(27,43,91,.28)", padding: 16, color: "#1B2B5B" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
             <b style={{ fontSize: 16 }}>Site notes</b>
-            <button onClick={() => setOpen(false)} aria-label="Close notes" style={{ background: "none", border: 0, fontSize: 20, cursor: "pointer" }}>×</button>
+            <span style={{ display: "flex", gap: 6, alignItems: "center" }}>
+              <button onClick={() => toggle(false)} title="Hide the notes tool on this device (your notes are kept)"
+                style={{ border: "1px solid #E5D3C6", background: "#fff", borderRadius: 999, padding: "4px 10px", cursor: "pointer", font: "700 12px var(--sans)", color: "#1B2B5B" }}>Notes mode: on · turn off</button>
+              <button onClick={() => setOpen(false)} aria-label="Close notes" style={{ background: "none", border: 0, fontSize: 20, cursor: "pointer" }}>×</button>
+            </span>
           </div>
 
           {draft ? (

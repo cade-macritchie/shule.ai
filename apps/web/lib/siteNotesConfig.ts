@@ -6,8 +6,8 @@ export const SITE_NOTES_ENABLED = true;
 export const SITE_NOTES_REPO = "cade-macritchie/shule.ai";
 export const SITE_NOTES_LABEL = "site-notes";
 
-// Even when enabled, the tool stays hidden from ordinary visitors. Open any page once with ?notes on the URL
-// to show it on that device (and ?notes=off to hide it again).
+// When enabled, every page shows a small "Notes mode" button (bottom left) that turns the tool on for that device;
+// the panel has a switch to turn it off again. ?notes / ?notes=off on any URL do the same.
 export const SITE_NOTES_UNLOCK_PARAM = "notes";
 
 // Pages where a floating button would get in the way of a live interview.

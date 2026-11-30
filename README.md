@@ -44,7 +44,7 @@ cd services/worker && pip install -r requirements.txt && python worker.py
 
 ## Site notes (review tool)
 
-Leave notes on any page of the site, then send them all as one GitHub issue (label `site-notes`). On/off is `SITE_NOTES_ENABLED` in `apps/web/lib/siteNotesConfig.ts`; change it and push. While it's on, the Notes button stays hidden until a device opens any page with `?notes` (`?notes=off` hides it again). Notes are kept in that browser until sent.
+Leave notes on any page of the site, then send them all as one GitHub issue (label `site-notes`). On/off is `SITE_NOTES_ENABLED` in `apps/web/lib/siteNotesConfig.ts`; change it and push. While it's enabled, a small **✎ Notes mode** button sits at the bottom left of every page; tap it to turn notes mode on for that device, and use the switch in the panel to turn it off (`?notes` / `?notes=off` on a URL do the same). Notes are kept in that browser until sent.
 
 ## Going live
 
