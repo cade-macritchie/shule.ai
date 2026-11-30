@@ -8,7 +8,7 @@ export const metadata = {
 
 export default function Page() {
   return (
-    <DemoShell k="audit" title="Waste and opportunity" accent="audit."
+    <DemoShell k="audit" title="Waste and opportunity" accent="audit." laptop
       intro="Ryan looks for two things: waste in how the work runs today, and opportunities the school has never started. Every finding is tied to the constraint, scored for risk, backed by a quote and ranked by how much fixing it would free the constraint.">
       <AuditDemo />
     </DemoShell>

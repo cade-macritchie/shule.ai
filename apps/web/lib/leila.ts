@@ -12,7 +12,7 @@ export type { Channel, Lead, LeilaAction, LeilaTurn, Msg } from "./leilaCore.ts"
 
 const STYLE: Record<Channel, string> = {
   chat: "A chat bubble on the website. Short paragraphs, no headings, no markdown tables. Links as plain paths like /start.",
-  voice: "A phone call. Everything you write in <say> is read aloud, so use one to three short spoken sentences, no lists, no URLs (say \"the Start free page on shule's website\"), and spell back any email address you are given to confirm it.",
+  voice: "A phone call. Everything you write in <say> is read aloud, so use one to three short spoken sentences, no lists, no URLs (say \"the Free audit page on shule's website\"), and spell back any email address you are given to confirm it.",
   email: "An email reply. A greeting with their first name if you know it, two short paragraphs at most, and sign off as \"Leila, shule's AI assistant\". Plain text, full URLs on the shule website.",
 };
 

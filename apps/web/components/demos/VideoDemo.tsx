@@ -6,8 +6,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { estimateSeconds, PREVIEW_KINDS, type RenderProps, type RenderScene } from "@ps/shared";
 import { Explainer } from "@ps/video/src/Explainer";
 import { BRAND } from "@/components/brand";
-import { DEMO_LOCKED, DEMO_STORYBOARD } from "@/lib/demo";
-import { VIDEO_PRICE } from "@/lib/pricing";
+import { DEMO_STORYBOARD } from "@/lib/demo";
+import { GUIDE_NAME } from "@/lib/pricing";
 
 const FPS = 30;
 const CHAPTER: Record<string, string> = {
@@ -18,13 +18,13 @@ const CHAPTER: Record<string, string> = {
 function build(mode: "preview" | "full"): RenderProps {
   const src = mode === "full"
     ? DEMO_STORYBOARD.scenes
-    : [...DEMO_STORYBOARD.scenes.filter(s => (PREVIEW_KINDS as readonly string[]).includes(s.kind)), { ...DEMO_LOCKED, data: { ...DEMO_LOCKED.data, price: VIDEO_PRICE } }];
+    : DEMO_STORYBOARD.scenes.filter(s => (PREVIEW_KINDS as readonly string[]).includes(s.kind));   // videos are free now: no "unlock" card
   const scenes = src.map(s => ({ ...s, durationInFrames: Math.round((estimateSeconds(s.narration) + 0.8) * FPS) })) as RenderScene[];
   return { title: DEMO_STORYBOARD.title, engagement: DEMO_STORYBOARD.engagement, fps: FPS, scenes };
 }
 
 export function VideoDemo() {
-  const [mode, setMode] = useState<"preview" | "full">("preview");
+  const [mode, setMode] = useState<"preview" | "full">("full");
   const props = useMemo(() => build(mode), [mode]);
   const total = props.scenes.reduce((a, s) => a + s.durationInFrames, 0);
   const starts = props.scenes.reduce<number[]>((a, s, i) => [...a, i ? a[i - 1] + props.scenes[i - 1].durationInFrames : 0], []);
@@ -45,8 +45,8 @@ export function VideoDemo() {
     <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) 260px", gap: 20 }} className="video-demo">
       <div>
         <div className="tabs" style={{ margin: "0 0 12px" }} role="group" aria-label="Which version">
-          <button className={mode === "preview" ? "on" : ""} onClick={() => { setMode("preview"); setScene(0); }}>Free preview</button>
-          <button className={mode === "full" ? "on" : ""} onClick={() => { setMode("full"); setScene(0); }}>Full guide (unlocked)</button>
+          <button className={mode === "full" ? "on" : ""} onClick={() => { setMode("full"); setScene(0); }}>Full video</button>
+          <button className={mode === "preview" ? "on" : ""} onClick={() => { setMode("preview"); setScene(0); }}>Short version</button>
         </div>
         <div style={{ borderRadius: 20, overflow: "hidden", boxShadow: "0 18px 40px rgba(27,43,91,.22)" }}>
           <Player key={mode} ref={player} component={Explainer as any} inputProps={props as any}
@@ -56,8 +56,8 @@ export function VideoDemo() {
         </div>
         <p className="muted" style={{ fontSize: 14, marginTop: 10 }}>
           {mode === "preview"
-            ? "The free preview shows the problem through to its root cause, then lists what the full guide covers."
-            : `The full guide adds the fix: future state, build steps, architecture and the control plan. Real guides are narrated and run 3–6 minutes${VIDEO_PRICE.startsWith("$") ? `, ${VIDEO_PRICE} each` : ""}.`}
+            ? "The short version shows the problem through to its root cause."
+            : `The full video covers the problem and the fix: future state, build steps, architecture and the control plan. Real videos are narrated, run 3–6 minutes and are free. Want to build it yourself? Each remedy has an ${GUIDE_NAME}.`}
         </p>
       </div>
       <aside className="card" style={{ padding: 16, alignSelf: "start" }}>

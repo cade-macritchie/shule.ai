@@ -2,8 +2,8 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Accent, Logo, StainedGlass } from "@/components/brand";
-import { VIDEO_PRICE } from "@/lib/pricing";
-import { CONSTRAINTS, type ConstraintId } from "@/lib/constraints";
+import { GUIDE_NAME } from "@/lib/pricing";
+import { CONSTRAINTS, SOMETHING_ELSE, type ConstraintId } from "@/lib/constraints";
 
 type Person = { name: string; email: string; role: string };
 
@@ -12,9 +12,12 @@ export default function Start() {
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [err, setErr] = useState("");
   const [picked, setPicked] = useState<ConstraintId[]>([]);
-  useEffect(() => {   // landing-page cards link here with ?constraint=<id>
-    const c = new URLSearchParams(window.location.search).get("constraint");
+  const [docsOnly, setDocsOnly] = useState(false);
+  useEffect(() => {   // landing-page cards link here with ?constraint=<id>; the docs demo links with ?want=docs
+    const u = new URLSearchParams(window.location.search);
+    const c = u.get("constraint");
     if (c && CONSTRAINTS.some(x => x.id === c)) setPicked([c as ConstraintId]);
+    if (u.get("want") === "docs") setDocsOnly(true);
   }, []);
   const toggle = (id: ConstraintId) => setPicked(p => (p.includes(id) ? p.filter(x => x !== id) : [...p, id]));
 
@@ -49,7 +52,9 @@ export default function Start() {
     <main className="wrap" style={{ maxWidth: 720 }}>
       <div style={{ padding: "8px 0 24px" }}><Logo /></div>
       <h1 style={{ fontSize: 44, margin: "0 0 8px" }}>Start an <Accent>engagement.</Accent></h1>
-      <p className="muted" style={{ marginTop: 0 }}>Tell us what's holding the school back and who knows that work best. We'll take it from there.</p>
+      <p className="muted" style={{ marginTop: 0 }}>{docsOnly
+        ? "Just want your processes written down? Tell us which ones and who knows them best. You'll get wiki-style process documentation, free, and the audit comes with it if you want it."
+        : "Tell us what's holding the school back and who knows that work best. We'll take it from there."}</p>
       <div style={{ borderRadius: "24px 24px 0 0", overflow: "hidden", marginTop: 24 }}><StainedGlass height={56} crop={720} /></div>
       <form className="card" style={{ borderTopLeftRadius: 0, borderTopRightRadius: 0, padding: 28 }} onSubmit={submit}>
         <label>Company</label><input name="company" required />
@@ -67,15 +72,16 @@ export default function Start() {
               </label>
             );
           })}
+          <p className="muted" style={{ fontSize: 14, margin: "2px 4px 0" }}><b>{SOMETHING_ELSE.title}?</b> Describe it in the next box, or ask Leila (bottom right) to help you name it.</p>
         </div>
         <label>Which processes should we look at, and why?</label>
-        <textarea name="processes" rows={5} required placeholder={picked.includes("cac")
-          ? "e.g. Recruiting and marketing: inquiry → visit → application → enrolled. We spend on ads and events but can't say what each new student costs."
+        <textarea name="processes" rows={5} required placeholder={picked.includes("office")
+          ? "e.g. Tuition billing and re-enrollment: family details are re-typed into three systems and invoices go out late every term."
           : "e.g. Admissions: application → decision → deposit → enrollment. Decisions take ~3 weeks and we lose admits to slow follow-up."} />
-        {(picked.includes("cac") || picked.includes("margin")) && (
-          <p className="muted" style={{ fontSize: 13, margin: "6px 0 0" }}>Tip: invite someone who knows the budget (marketing spend, tuition, aid) as well as someone who does the day-to-day work. We'll ask for last year's numbers so we can calculate {picked.includes("cac") ? "cost per enrolled student" : "margin per student"} for you.</p>
+        {picked.includes("enrollment") && (
+          <p className="muted" style={{ fontSize: 13, margin: "6px 0 0" }}>Tip: invite someone who knows your marketing and outreach (and what it costs) as well as someone who does the day-to-day admissions work. We'll ask for last year's numbers so we can work out what each new student costs to win.</p>
         )}
-        <label>What does success look like? (optional)</label><textarea name="goals" rows={3} />
+        <label>What does success look like? (optional)</label><textarea name="goals" rows={3} key={docsOnly ? "docs" : "all"} defaultValue={docsOnly ? "Process documentation only, for now." : undefined} />
         <label>Who should we interview?</label>
         {people.map((p, i) => (
           <div key={i} style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 8, marginBottom: 8 }}>
@@ -86,13 +92,13 @@ export default function Start() {
         ))}
         <button type="button" className="btn ghost" onClick={() => setPeople(ps => [...ps, { name: "", email: "", role: "" }])}>+ Add person</button>
         <label>Existing docs, screenshots, exports (optional)</label><input name="files" type="file" multiple />
-        <label>Video guides</label>
+        <label>Videos</label>
         <select name="video_policy" defaultValue="major">
-          <option value="major">Free preview videos for major problems (recommended)</option>
-          <option value="all">Free preview videos for every finding</option>
-          <option value="none">No previews, I'll ask from my portal</option>
+          <option value="major">Free videos for major problems (recommended)</option>
+          <option value="all">Free videos for every finding</option>
+          <option value="none">No videos for now, I'll ask from my portal</option>
         </select>
-        <p className="muted" style={{ fontSize: 13, margin: "6px 0 0" }}>Previews are free. Unlock any full guide for {VIDEO_PRICE}. <Link href="/diagnosis/pricing">See what's included</Link>.</p>
+        <p className="muted" style={{ fontSize: 13, margin: "6px 0 0" }}>Videos are free. Later you can download an {GUIDE_NAME} for any remedy, or ask us to implement it. <Link href="/diagnosis/pricing">See pricing</Link>.</p>
         <p className="muted" style={{ fontSize: 13 }}>Interviews are recorded and run by Ryan, our AI constraint consultant. Personal data on screen is blurred automatically, and raw recordings are deleted after 30 days.</p>
         <button className="btn lg" style={{ marginTop: 8 }} disabled={state === "sending"}>{state === "sending" ? "Sending…" : "Send invitations"}</button>
         {state === "error" && <p style={{ color: "var(--red)" }}>{err}</p>}

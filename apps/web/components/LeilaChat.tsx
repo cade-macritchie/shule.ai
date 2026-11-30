@@ -13,6 +13,18 @@ const EMAIL = process.env.NEXT_PUBLIC_LEILA_EMAIL;   // e.g. hello@shule.ai
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const HELLO = `Hi, I'm ${AGENTS.leila.name}, shule's AI assistant. Ask me anything about Constraint Diagnosis: how it works, what it costs, or which constraint sounds like your school.`;
 
+const OPEN_EVENT = "leila:open";
+
+/** Open Leila's chat from anywhere on the page, optionally sending a first message for the visitor. */
+export function openLeila(prompt?: string) {
+  window.dispatchEvent(new CustomEvent(OPEN_EVENT, { detail: { prompt } }));
+}
+
+/** A button or card that opens Leila. `prompt` is sent as the visitor's first message. */
+export function AskLeila({ prompt, children, className, style }: { prompt?: string; children: React.ReactNode; className?: string; style?: React.CSSProperties }) {
+  return <button type="button" className={className} style={{ cursor: "pointer", font: "inherit", ...style }} onClick={() => openLeila(prompt)}>{children}</button>;
+}
+
 function newId() {
   return typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : "00000000-0000-4000-8000-" + String(Date.now()).padStart(12, "0").slice(-12);
 }
@@ -37,6 +49,17 @@ export function LeilaChat() {
     if (!id.current) { id.current = newId(); try { sessionStorage.setItem("leila-id", id.current); } catch { /* ignore */ } }
   }, []);
   useEffect(() => { end.current?.scrollIntoView({ block: "end" }); }, [msgs, busy, open]);
+  const sendRef = useRef<(q: string) => void>(() => {});
+  useEffect(() => {   // openLeila() from a link elsewhere on the page; #leila in the URL does the same
+    const onOpen = (e: Event) => {
+      setOpen(true);
+      const prompt = (e as CustomEvent<{ prompt?: string }>).detail?.prompt;
+      if (prompt) setTimeout(() => sendRef.current(prompt), 0);
+    };
+    window.addEventListener(OPEN_EVENT, onOpen);
+    if (window.location.hash === "#leila") setOpen(true);
+    return () => window.removeEventListener(OPEN_EVENT, onOpen);
+  }, []);
 
   async function send(q: string) {
     const content = q.trim();
@@ -54,6 +77,7 @@ export function LeilaChat() {
     setMsgs(m => [...m, { role: "assistant", content: reply }]);
     setBusy(false);
   }
+  sendRef.current = send;
 
   return (
     <div style={{ position: "fixed", right: 20, bottom: 20, zIndex: 60, fontSize: 15 }}>

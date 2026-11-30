@@ -9,7 +9,7 @@ export const metadata = {
 export default function Page() {
   return (
     <DemoShell k="video" title="Process" accent="videos."
-      intro="Each major finding gets a short animated guide. The free preview shows the problem and its root cause; the full guide teaches the fix step by step. This is the same video engine that renders your MP4, playing live in your browser.">
+      intro="Each major finding gets a short animated video, free: the problem, its root cause, and what the fix looks like step by step. This is the same video engine that renders your MP4, playing live in your browser.">
       <VideoPlayer />
     </DemoShell>
   );

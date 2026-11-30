@@ -44,9 +44,9 @@ export function WasteHeat({ rows }: { rows: FindingRow[] }) {
   const counts = WASTES.map(w => rows.filter(r => r.waste.includes(w)).length);
   const max = Math.max(1, ...counts);
   return (
-    <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 6 }}>
+    <div style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: 6 }}>
       {WASTES.map((w, i) => (
-        <div key={w} style={{ padding: "10px 8px", borderRadius: "22px 22px 8px 8px", textAlign: "center", fontSize: 13,
+        <div key={w} style={{ padding: "10px 4px", borderRadius: "22px 22px 8px 8px", textAlign: "center", fontSize: 13, overflowWrap: "anywhere", hyphens: "auto",
           background: `rgba(200,64,43,${0.08 + 0.82 * (counts[i] / max)})`, color: counts[i] / max > 0.5 ? "#fff" : "#1B2B5B" }}>
           <b>{w[0]}</b> {w}<br /><span style={{ fontSize: 18, fontWeight: 700 }}>{counts[i]}</span>
         </div>

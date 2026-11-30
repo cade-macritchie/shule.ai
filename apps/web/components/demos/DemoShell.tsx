@@ -11,8 +11,11 @@ export const DEMOS = [
   { k: "after", href: SERVICE.after, title: "After the audit", kicker: "Implementation", body: "Step through how we implement the fix: an integration with your systems, or a new system with the guides to run it." },
 ] as const;
 
-/** Frame for each demo page: breadcrumb, title, the "sample school" note, the demo itself, then the other demos. */
-export function DemoShell({ k, title, accent, intro, children }: { k: (typeof DEMOS)[number]["k"]; title: string; accent: string; intro: ReactNode; children: ReactNode }) {
+type Cta = { title: ReactNode; sub: ReactNode; label: string; href: string };
+
+/** Frame for each demo page: breadcrumb, title, the "sample school" note, the demo itself, then the other demos.
+ *  `laptop` adds a "best viewed on a laptop" subheader; `cta` replaces the default call-to-action band. */
+export function DemoShell({ k, title, accent, intro, children, laptop, cta }: { k: (typeof DEMOS)[number]["k"]; title: string; accent: string; intro: ReactNode; children: ReactNode; laptop?: boolean; cta?: Cta }) {
   return (
     <main>
       <SiteNav />
@@ -21,6 +24,7 @@ export function DemoShell({ k, title, accent, intro, children }: { k: (typeof DE
           <Link href={SERVICE.base}>{SERVICE.name}</Link> <span className="muted">/</span> <Link href={SERVICE.demos}>Demos</Link>
         </nav>
         <h1 className="h-hero" style={{ fontSize: "clamp(36px, 5vw, 58px)" }}>{title} <Accent>{accent}</Accent></h1>
+        {laptop && <p style={{ margin: "10px 0 0", fontSize: 15, fontWeight: 700, color: BRAND.violet }}>Best viewed on a laptop or desktop.</p>}
         <p className="muted" style={{ fontSize: 19, maxWidth: 780, margin: "14px 0 12px" }}>{intro}</p>
         <p style={{ display: "inline-block", margin: 0, fontSize: 14, background: "#FFF0CC", color: BRAND.deep, borderRadius: 12, padding: "8px 12px" }}>{DEMO_NOTE}</p>
       </header>
@@ -36,7 +40,7 @@ export function DemoShell({ k, title, accent, intro, children }: { k: (typeof DE
           ))}
         </div>
       </section>
-      <CtaBand />
+      {cta ? <CtaBand href={cta.href} label={cta.label} sub={cta.sub}>{cta.title}</CtaBand> : <CtaBand />}
       <SiteFooter />
     </main>
   );
