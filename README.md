@@ -42,6 +42,10 @@ cd services/worker && pip install -r requirements.txt && python worker.py
 - `npm test -w packages/shared` (4) and `pytest services/worker` (27): LSS schemas and math (RPN, quadrants, PCE gating, sigma at 2σ/3σ/6σ), the fixture audit and storyboard validate under both zod and pydantic, PII classify/column rule/blur, SRT cues, tag parsing.
 - Remotion: the sample storyboard renders (a 59 s, 3-scene clip took about 2.5 min on 4 CPU cores; a full guide runs 4–5 min of video).
 
+## Site notes (review tool)
+
+Leave notes on any page of the site, then send them all as one GitHub issue (label `site-notes`). On/off is `SITE_NOTES_ENABLED` in `apps/web/lib/siteNotesConfig.ts`; change it and push. While it's on, the Notes button stays hidden until a device opens any page with `?notes` (`?notes=off` hides it again). Notes are kept in that browser until sent.
+
 ## Going live
 
 Everything that needs real accounts, with a test for each step, is in **[GO_LIVE.md](GO_LIVE.md)**.

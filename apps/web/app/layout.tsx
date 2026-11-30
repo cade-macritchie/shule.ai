@@ -1,5 +1,6 @@
 import "./globals.css";
 import type { ReactNode } from "react";
+import { SiteNotes } from "@/components/SiteNotes";
 
 export const metadata = {
   title: "shule · process interviews, docs and improvement",
@@ -15,7 +16,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
         <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
       </head>
-      <body>{children}</body>
+      <body>{children}<SiteNotes /></body>
     </html>
   );
 }

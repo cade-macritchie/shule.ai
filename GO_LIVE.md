@@ -77,6 +77,7 @@ Each **Test** line is how you know a step is done. Environment variables are lis
 
 - [ ] Add your photo to `/about` (replace the "C" placeholder) and decide whether to name your employer and church there.
 - [ ] Read every page once on your phone: `/`, `/about`, `/diagnosis`, how it works, pricing, after the audit, the four demos, each constraint page, `/start`.
+- [ ] Turn off the site notes tool: set `SITE_NOTES_ENABLED = false` in `apps/web/lib/siteNotesConfig.ts` and push.
 - [ ] Merge to `main` so GitHub Pages rebuilds, and check the preview at https://cade-macritchie.github.io/shule.ai/.
 
 ## 10. Legal and privacy
