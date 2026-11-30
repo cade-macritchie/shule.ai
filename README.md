@@ -42,17 +42,6 @@ cd services/worker && pip install -r requirements.txt && python worker.py
 - `npm test -w packages/shared` (4) and `pytest services/worker` (27): LSS schemas and math (RPN, quadrants, PCE gating, sigma at 2σ/3σ/6σ), the fixture audit and storyboard validate under both zod and pydantic, PII classify/column rule/blur, SRT cues, tag parsing.
 - Remotion: the sample storyboard renders (a 59 s, 3-scene clip took about 2.5 min on 4 CPU cores; a full guide runs 4–5 min of video).
 
-## Check before going live (needs real accounts)
+## Going live
 
-- **Leila**: run `supabase/migrations/0005_leila.sql`. Chat works with just `ANTHROPIC_API_KEY` (conversations are saved when Supabase is set). Phone runs on **jambonz** (open source, MIT; self-host or jambonz.cloud): add your carrier (SIP trunk) and phone number in the jambonz portal, choose the speech vendors, and create an application whose calling webhook is `POST /api/leila/voice` with HTTP Basic auth matching `JAMBONZ_WEBHOOK_USER` / `JAMBONZ_WEBHOOK_PASSWORD`. Leila's reply has to come back within jambonz's webhook timeout (10 s by default on jambonz.cloud); if turns feel slow, add filler audio with gather's `actionHookDelayAction`. Email: add a Resend receiving address and an `email.received` webhook to `/api/leila/email`; confirm the body fetch (`GET /emails/receiving/{id}`) and its `text`/`html`/`message_id` fields against Resend's current docs. On GitHub Pages the widget answers from the built-in FAQ only.
-
-- **Stripe**: set `NEXT_PUBLIC_VIDEO_PRICE_CENTS`, `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET`, and point a webhook at `/api/webhooks/stripe` (`checkout.session.completed`, `checkout.session.async_payment_succeeded`). Test with Stripe's test mode and `stripe trigger`.
-
-- **Room**: test on real laptops, with and without headphones. Laptop speakers bleeding into the mic is the main risk; tune `strict` in `lib/vad.ts` if the interviewer interrupts itself. Screen sharing works in desktop Chrome, Edge and Firefox (not on phones).
-- **Serverless limits**: chunks are capped at 4 MB (5 s of 1.2 Mbps screen ≈ 0.75 MB). Utterance turns need about 10–20 s of function time with a 30 s cap.
-
-- **Recall** (Zoom medium only): confirm the webhook signature scheme in `apps/web/lib/verify.ts` (written as Svix-style), the `transcript.data` payload shape in `api/webhooks/recall`, and the `media_shortcuts` keys in `ps/services.py`.
-- **Zoom**: if the client's tenant blocks external bots or requires recording consent, the bot waits in the waiting room or the consent prompt; `automatic_leave.waiting_room_timeout` is 10 min.
-- **Latency**: the live turn takes 0.85 s debounce + Claude Haiku + TTS (about 1.5–3 s). If that feels slow, replace `lib/voice.ts` with a speech-to-speech model; the interviewer state and tags stay the same.
-- **PII rules**: `ps/pii.py` is a re-implementation from your rebuild notes with a starter `NOT_NAME_WORDS`. Swap in your tuned `auto_blur.py` rules.
-- Consent wording and retention (`RETENTION_DAYS`) are legal decisions; check them for each client.
+Everything that needs real accounts, with a test for each step, is in **[GO_LIVE.md](GO_LIVE.md)**.
